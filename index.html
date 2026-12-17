@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-version="1">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Emmanuel Odewale, DevOps engineer in training</title>
+    <meta name="description" content="Emmanuel Odewale is a microbiology graduate in Lagos training in DevOps. Crash his containers, see his projects and ask him something.">
+    <meta name="theme-color" content="#050607">
+    <meta property="og:title" content="Emmanuel Odewale, DevOps engineer in training">
+    <meta property="og:description" content="Crash his containers, see his projects and ask him something.">
+    <meta property="og:type" content="website">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 4h26v6H3zM3 13h20v6H3zM3 22h26v6H3z' fill='%236f9ac2'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Fragment+Mono&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
+    <link rel="stylesheet" href="assets/styles.css?v=36">
+    <script src="assets/yard.js?v=36" defer></script>
+    <script src="assets/portfolio.js?v=36" defer></script>
+    <script src="assets/terminal.js?v=36" defer></script>
+    <script src="assets/unravel.js?v=36" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header wrap">
+      <nav aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="name">
+        <canvas id="yard" aria-hidden="true"></canvas>
+
+        <div class="wrap hero-inner">
+          <h1 id="name"><span>Emmanuel</span> <span>Odewale</span></h1>
+
+          <div class="hero-foot">
+            <div class="hero-copy">
+              <p class="lede">I used to grow bacteria in agar. Now I run containers in Docker, and I’m available for work.</p>
+              <div class="actions">
+                <a class="button" href="assets/emmanuel-odewale-cv.pdf" download>Download my CV</a>
+                <a class="button button-quiet" href="#projects">See my projects</a>
+              </div>
+            </div>
+
+            <div class="controls" id="controls" hidden>
+              <p id="yard-note" role="status"></p>
+              <div class="controls-line">
+                <span id="running"></span>
+                <button type="button" id="crash-one">crash one</button>
+                <button type="button" id="crash-all">crash all</button>
+                <button type="button" id="deploy">deploy v2</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="projects" aria-labelledby="projects-title">
+        <div class="wrap">
+          <h2 id="projects-title">Projects</h2>
+        </div>
+
+        <article class="project antibiogram">
+          <div class="wrap">
+            <div class="project-text">
+              <h3>Antibiogram</h3>
+              <p>A dashboard that shows which antibiotics still work on which bacteria. It’s a prototype that runs on made-up data.</p>
+              <p class="tools">Python, FastAPI, PostgreSQL, Docker</p>
+              <a class="button" href="https://github.com/Kelide-Ctrl/antibiogram-surveillance-dashboard" target="_blank" rel="noopener noreferrer">See it on GitHub</a>
+              <a class="button" href="assets/antibiogram-report.pdf" target="_blank" rel="noopener">Open a report</a>
+            </div>
+            <a class="shot" data-unroll href="assets/antibiogram-report.pdf" target="_blank" rel="noopener">
+              <img src="assets/antibiogram-report.webp?v=36" width="1488" height="930" loading="lazy" alt="Antibiogram report made by the dashboard from synthetic data. Opens the full report as a PDF.">
+            </a>
+          </div>
+        </article>
+
+        <article class="project tytech">
+          <div class="wrap">
+            <div class="project-text">
+              <h3>Tytech Visuals</h3>
+              <p>A website concept for a Lagos studio that films weddings and documentaries.</p>
+              <p class="tools">Next.js 14</p>
+              <a class="button" href="https://github.com/Kelide-Ctrl/TYTECH-Visuals-web" target="_blank" rel="noopener noreferrer">See it on GitHub</a>
+              <a class="button" href="https://tytech-visuals-web.vercel.app" target="_blank" rel="noopener noreferrer">Visit the website</a>
+            </div>
+            <a class="shot" data-unroll href="https://tytech-visuals-web.vercel.app" target="_blank" rel="noopener noreferrer">
+              <img src="assets/tytech-visuals.webp" width="1600" height="1000" loading="lazy" alt="Home page of the Tytech Visuals website">
+            </a>
+          </div>
+        </article>
+
+        <article class="project crypto">
+          <div class="wrap">
+            <div class="project-text">
+              <h3>Bash Crypto Toolkit</h3>
+              <p>A menu in the Linux terminal for encrypting files, making keys, checking fingerprints and signing files.</p>
+              <p class="tools">Bash, OpenSSL</p>
+              <a class="button" href="https://github.com/Kelide-Ctrl/bash-crypto-Toolkit" target="_blank" rel="noopener noreferrer">See it on GitHub</a>
+            </div>
+            <div id="hash" hidden>
+              <label for="hash-text">Change one letter and watch the fingerprint change.</label>
+              <input type="text" id="hash-text" value="Emmanuel Odewale" maxlength="120" autocomplete="off" spellcheck="false">
+              <div class="bits" id="bits" data-unroll aria-hidden="true"></div>
+              <p id="hash-note" class="hidden-label" role="status"></p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <div class="wrap">
+          <div class="lead">
+            <h2 id="about-title">Ask Kelide</h2>
+            <p class="lead-copy">That’s me. Type a question or a command, and the terminal will answer.</p>
+          </div>
+          <div class="terminal-space">
+          <div class="terminal">
+            <div id="terminal-log" class="terminal-log" role="log" aria-label="Terminal" tabindex="0">
+              <p class="asked">whoami</p>
+              <p>Emmanuel Odewale (Kelide)</p>
+            </div>
+            <form id="terminal-form" class="terminal-form" hidden>
+              <label for="terminal-input">guest@kelide:~$<span class="hidden-label"> your question</span></label>
+              <input type="text" id="terminal-input" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="send">
+            </form>
+          </div>
+          </div>
+          <div id="terminal-asks" class="actions asks" role="group" aria-label="Questions to try" hidden>
+            <button type="button" class="button button-quiet">Why tech?</button>
+            <button type="button" class="button button-quiet">What was your worst mistake?</button>
+            <button type="button" class="button button-quiet">Are you good with people?</button>
+            <button type="button" class="button button-quiet">What would surprise me?</button>
+            <button type="button" class="button button-quiet">How did you start running?</button>
+            <button type="button" class="button button-quiet">help</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact light" aria-labelledby="contact-title">
+        <div class="wrap">
+          <h2 id="contact-title">I’m available for work</h2>
+          <p>That could be DevOps, cloud, a website or a stage that needs a speaker. I’m in Lagos, Nigeria, and open to internships too.</p>
+          <a class="email" href="mailto:odewaleemma001@gmail.com">odewaleemma001<wbr>@gmail.com</a>
+          <ul class="links">
+            <li><a href="assets/emmanuel-odewale-cv.pdf" download>Download my CV</a></li>
+            <li><a href="https://github.com/Kelide-Ctrl" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://linkedin.com/in/emmanuel-e-odewale" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://x.com/_kelide" target="_blank" rel="noopener noreferrer">X</a></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap site-footer">
+      <small>© 2026 Emmanuel Odewale</small>
+      <a href="#name">Back to the top</a>
+    </footer>
+  </body>
+</html>
+
