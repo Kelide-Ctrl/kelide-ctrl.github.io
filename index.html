@@ -13,11 +13,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Fragment+Mono&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
-    <link rel="stylesheet" href="assets/styles.css?v=36">
-    <script src="assets/yard.js?v=36" defer></script>
-    <script src="assets/portfolio.js?v=36" defer></script>
-    <script src="assets/terminal.js?v=36" defer></script>
-    <script src="assets/unravel.js?v=36" defer></script>
+    <link rel="stylesheet" href="assets/styles.css?v=42">
+    <script src="assets/yard.js?v=42" defer></script>
+    <script src="assets/portfolio.js?v=42" defer></script>
+    <script src="assets/terminal.js?v=42" defer></script>
+    <script src="assets/unravel.js?v=42" defer></script>
+    <script src="assets/anime.js?v=42" defer></script>
+    <script src="assets/motion.js?v=42" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -64,7 +66,7 @@
           <h2 id="projects-title">Projects</h2>
         </div>
 
-        <article class="project antibiogram">
+        <article class="project antibiogram sheet">
           <div class="wrap">
             <div class="project-text">
               <h3>Antibiogram</h3>
@@ -74,16 +76,17 @@
               <a class="button" href="assets/antibiogram-report.pdf" target="_blank" rel="noopener">Open a report</a>
             </div>
             <a class="shot" data-unroll href="assets/antibiogram-report.pdf" target="_blank" rel="noopener">
-              <img src="assets/antibiogram-report.webp?v=36" width="1488" height="930" loading="lazy" alt="Antibiogram report made by the dashboard from synthetic data. Opens the full report as a PDF.">
+              <img src="assets/antibiogram-report.webp?v=42" width="1488" height="930" loading="lazy" alt="Antibiogram report made by the dashboard from synthetic data. Opens the full report as a PDF.">
             </a>
           </div>
         </article>
 
-        <article class="project tytech">
+        <article class="project tytech sheet">
           <div class="wrap">
             <div class="project-text">
               <h3>Tytech Visuals</h3>
               <p>A website concept for a Lagos studio that films weddings and documentaries.</p>
+              <p class="figure"><strong data-from="0">17</strong> <span>pages, with one for each of 12 projects</span></p>
               <p class="tools">Next.js 14</p>
               <a class="button" href="https://github.com/Kelide-Ctrl/TYTECH-Visuals-web" target="_blank" rel="noopener noreferrer">See it on GitHub</a>
               <a class="button" href="https://tytech-visuals-web.vercel.app" target="_blank" rel="noopener noreferrer">Visit the website</a>
@@ -94,25 +97,26 @@
           </div>
         </article>
 
-        <article class="project crypto">
+        <article class="project crypto sheet">
           <div class="wrap">
             <div class="project-text">
               <h3>Bash Crypto Toolkit</h3>
               <p>A menu in the Linux terminal for encrypting files, making keys, checking fingerprints and signing files.</p>
+              <p class="figure" id="hash-figure" aria-hidden="true"><strong data-from="0">256</strong> <span>squares in every fingerprint</span></p>
               <p class="tools">Bash, OpenSSL</p>
               <a class="button" href="https://github.com/Kelide-Ctrl/bash-crypto-Toolkit" target="_blank" rel="noopener noreferrer">See it on GitHub</a>
             </div>
             <div id="hash" hidden>
               <label for="hash-text">Change one letter and watch the fingerprint change.</label>
               <input type="text" id="hash-text" value="Emmanuel Odewale" maxlength="120" autocomplete="off" spellcheck="false">
-              <div class="bits" id="bits" data-unroll aria-hidden="true"></div>
+              <div class="bits" id="bits" aria-hidden="true"></div>
               <p id="hash-note" class="hidden-label" role="status"></p>
             </div>
           </div>
         </article>
       </section>
 
-      <section id="about" aria-labelledby="about-title">
+      <section id="about" class="about sheet" aria-labelledby="about-title">
         <div class="wrap">
           <div class="lead">
             <h2 id="about-title">Ask Kelide</h2>
@@ -141,7 +145,7 @@
         </div>
       </section>
 
-      <section id="contact" class="contact light" aria-labelledby="contact-title">
+      <section id="contact" class="contact light sheet" aria-labelledby="contact-title">
         <div class="wrap">
           <h2 id="contact-title">I’m available for work</h2>
           <p>That could be DevOps, cloud, a website or a stage that needs a speaker. I’m in Lagos, Nigeria, and open to internships too.</p>
@@ -162,4 +166,3 @@
     </footer>
   </body>
 </html>
-
