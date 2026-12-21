@@ -118,8 +118,8 @@
         c *= 1. + ribs * (top ? .035 : .12) * inside * detail;
       }
       c = mix(c * 1.07, c, inside);
-      c = mix(c, vec3(1.), .5 * colour.a);
-      if (pass == 1) c = mix(floorColour, c, .42 * exp(-drop * .75));
+      c = mix(c, vec3(1.), .35 * colour.a);
+      if (pass == 1) c = mix(floorColour, c, .26 * exp(-drop * 1.1));
       result = vec4(c, 1.);
     }`;
 
@@ -435,6 +435,8 @@
     box.lift += (lifted - box.lift) * (1 - Math.exp(-14 * delta));
     if (Math.abs(lifted - box.lift) < 0.002) box.lift = lifted;
 
+    // One that was still falling when a new version was deployed gets its turn after landing.
+    if (box.state === "up" && box.next) Object.assign(box, { state: "leaving", vy: 0, wait: 0.1 });
     if (box.state === "up") return box.flash > 0 || box.lift !== lifted;
     if (box.state === "waiting") {
       box.wait -= delta;
@@ -509,7 +511,7 @@
     gl.uniformMatrix4fv(uniform.camera, false, camera);
     gl.uniform2f(uniform.shift, view.shiftX, view.shiftY);
     gl.uniform3fv(uniform.floorColour, ground);
-    gl.uniform3fv(uniform.paint, mix(ground, ink, 0.2));
+    gl.uniform3fv(uniform.paint, mix(ground, ink, 0.14));
     gl.bindVertexArray(slotArray);
     gl.uniform1i(uniform.pass, 2);
     gl.drawArraysInstanced(gl.TRIANGLES, 0, 36, containers.length);
@@ -652,6 +654,13 @@
   canvas.addEventListener("webglcontextlost", () => {
     hero.classList.remove("alive");
     controls.hidden = true;
+  });
+
+  window.addEventListener("themechange", () => {
+    for (const name of Object.keys(palette)) delete palette[name];
+    readColours();
+    coloursUntil = Math.max(coloursUntil, performance.now() + 700);
+    wake();
   });
 
   root.dataset.version = version;

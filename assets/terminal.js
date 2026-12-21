@@ -38,7 +38,7 @@
     running: {
       about: "how I got into it",
       words: ["run", "marathon", "fitness", "sport", "exercise", "hobby", "hobbies", "fun", "free"],
-      say: ["I started running because I was overweight and bored.", "Now it’s 20 to 30 km a week. I’ve finished a half marathon, and I haven’t run a full one yet."],
+      say: ["I started running because I was overweight and bored.", "I’ve run 435 km this year. I’ve finished a half marathon, and I haven’t run a full one yet."],
     },
     music: {
       about: "what I run to",
