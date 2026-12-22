@@ -45,6 +45,7 @@
 }
 [data-theme="dark"][data-version="2"] { --light: #10141c; --main: #82aef7; }
 [data-theme="dark"][data-version="3"] { --light: #171310; --main: #f58a4d; }
+[data-theme="dark"] .wrapped { --band: #200b15; --main: #ef7fae; }
 [data-theme="dark"] .antibiogram { --band: #061c1b; --main: #63b8ad; }
 [data-theme="dark"] .tytech { --band: #0b1626; --main: #82aef7; }
 [data-theme="dark"] .crypto { --band: #20130b; --main: #f58a4d; }
@@ -191,6 +192,7 @@ h1 span { display: block; width: max-content; font-size: 17vw; }
 main > section.projects { padding-bottom: 0; }
 .projects h2 { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 .project { padding-block: clamp(3.5rem, 7vw, 6.5rem); background: var(--band); }
+.wrapped { --band: #fbe9f0; --main: #be185d; }
 .antibiogram { --band: #e9f4f1; --main: #0f766e; }
 .tytech { --band: #e9f0fb; --main: #1d5fd1; }
 .crypto { --band: #fcefe5; --main: #c2410c; }
