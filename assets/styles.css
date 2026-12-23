@@ -292,6 +292,56 @@ main > section.projects { padding-bottom: 0; }
 /* Contact */
 .contact p { margin-top: 1.25rem; }
 .contact h2 { max-width: 17ch; }
+/* The letter and the rider who carries it */
+.post { position: relative; display: grid; grid-template-columns: minmax(0, 46rem) minmax(0, 1fr); margin-top: clamp(2rem, 4vw, 3.5rem); }
+.letter { position: relative; z-index: 1; padding: clamp(1.25rem, 3vw, 2.5rem); border-radius: 4px; background: var(--paper); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent), 0 1.2rem 2.5rem -1.6rem rgb(0 0 0 / 0.45); }
+.letter h3 { max-width: calc(100% - 6rem); font-size: clamp(1.6rem, 2.6vw, 2.3rem); line-height: 1.15; }
+.stamp { position: absolute; top: clamp(1rem, 2.4vw, 1.9rem); right: clamp(1.1rem, 2.6vw, 2.1rem); width: clamp(3.4rem, 6vw, 4.4rem); padding: 0.4rem; border: 2px dashed color-mix(in srgb, var(--main) 60%, transparent); fill: var(--main); rotate: 4deg; }
+.letter label { display: block; margin-top: 1.4rem; font-size: 1rem; font-weight: 600; }
+.letter input, .letter textarea { display: block; width: 100%; margin: 0; padding: 0 0.15rem; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 55%, transparent); border-radius: 0; color: var(--ink); background: transparent; font: inherit; }
+.letter input { min-height: 2.9rem; }
+.letter textarea { min-height: 10.95rem; line-height: 2.15rem; resize: vertical; background: repeating-linear-gradient(transparent 0 calc(2.15rem - 1px), color-mix(in srgb, var(--ink) 14%, transparent) calc(2.15rem - 1px) 2.15rem) local; }
+.letter input:focus-visible, .letter textarea:focus-visible { outline: 0; border-bottom-color: var(--main); box-shadow: 0 2px 0 var(--main); }
+.letter-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 0 1.5rem; align-items: end; }
+.letter .button { margin-top: 1.75rem; }
+.contact .letter-note { grid-area: 2 / 1; min-height: 1.6em; margin-top: 1rem; }
+.letter-note.bad { color: #b42318; }
+[data-theme="dark"] .letter-note.bad { color: #ff9d92; }
+.road { grid-area: 1 / 2; align-self: end; border-bottom: 2px solid color-mix(in srgb, var(--ink) 55%, transparent); }
+.rider { display: block; width: min(21rem, 88%); margin-left: clamp(1rem, 4vw, 4rem); overflow: visible; }
+.rider path, .rider circle { stroke-linecap: round; stroke-linejoin: round; }
+.wheel { transform-box: fill-box; transform-origin: center; fill: var(--light); stroke: var(--ink); stroke-width: 9; }
+.wheel path { stroke-width: 3; }
+.fork { fill: none; stroke: var(--ink); stroke-width: 8; }
+.body, .helmet { fill: var(--main); }
+.seat, .shoe, .box, .lid { fill: var(--ink); }
+.lid { stroke: var(--light); stroke-width: 2; transform-origin: 12px 56px; transition: transform 260ms var(--ease); }
+.open .lid { transform: rotate(-62deg); }
+.mark { fill: var(--light); }
+.lamp { fill: #ffd27a; stroke: var(--ink); stroke-width: 3; }
+.leg { fill: none; stroke: color-mix(in srgb, var(--ink) 72%, var(--light)); stroke-width: 20; }
+.torso, .sleeve { fill: none; stroke: #0f766e; stroke-width: 36; }
+.sleeve { stroke: #0b5d57; stroke-width: 14; }
+.skin { fill: #7a4a2e; }
+.neck { fill: none; stroke: #7a4a2e; stroke-width: 12; }
+.visor { fill: none; stroke: var(--ink); stroke-width: 5; }
+.head { transform-origin: 152px 48px; transition: transform 400ms var(--ease); }
+.writing .head { transform: rotate(-9deg); }
+.arm { transform-origin: 148px 70px; transition: transform 350ms var(--ease); }
+.waving .arm { transform: rotate(-62deg); }
+.puffs { fill: color-mix(in srgb, var(--ink) 30%, transparent); opacity: 0; }
+.riding .puffs { opacity: 1; animation: puff 420ms linear infinite; }
+.riding .wheel { animation: spin 420ms linear infinite; }
+.riding .bounce, .waiting .bounce { animation: bounce 240ms ease-in-out infinite alternate; }
+@keyframes spin { to { transform: rotate(1turn); } }
+@keyframes bounce { to { transform: translateY(-2.5px); } }
+@keyframes puff { from { transform: translateX(8px); } to { transform: translateX(-26px); opacity: 0; } }
+.envelope { position: absolute; z-index: 2; top: 0; left: 0; width: 15rem; height: 10rem; overflow: visible; fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+.flap { transform-origin: 0 4px; }
+.flap-open { transform-origin: 0 6px; }
+.seal { overflow: visible; stroke: none; fill: var(--paper); }
+.seal-back { fill: var(--main); stroke: var(--main); stroke-width: 14; }
+.seal path + path { fill: var(--paper); }
 .email { display: inline-block; max-width: 100%; margin-top: clamp(2rem, 5vw, 4rem); font: 400 clamp(1.55rem, 4.6vw, 4.4rem)/1.15 var(--display); text-decoration-thickness: 0.06em; text-underline-offset: 0.14em; overflow-wrap: anywhere; }
 .links { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; margin-top: 2rem; list-style: none; }
 .links a { display: inline-block; padding-block: 0.5rem; font-weight: 600; }
@@ -302,7 +352,9 @@ main > section.projects { padding-bottom: 0; }
 h2, h3, .email { font-variant-numeric: lining-nums; }
 
 @media (max-width: 60rem) {
-  .lead, .project .wrap, .activity-row { grid-template-columns: minmax(0, 1fr); }
+  .lead, .project .wrap, .activity-row, .post { grid-template-columns: minmax(0, 1fr); }
+  .road { grid-area: 3 / 1; margin-top: 0.5rem; }
+  .rider { width: 13.5rem; margin-left: 1rem; }
 }
 
 @media (max-width: 48rem) {
@@ -320,6 +372,7 @@ h2, h3, .email { font-variant-numeric: lining-nums; }
   .site-header nav { gap: 0 0.75rem; font-size: 1rem; }
   .hero .button { padding-inline: 0.9rem; font-size: 1.05rem; }
   .hero .actions { gap: 0.6rem; }
+  .letter-pair { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 30rem) {

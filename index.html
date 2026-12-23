@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Caveat:wght@600&family=Fragment+Mono&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
-    <link rel="stylesheet" href="assets/styles.css?v=51">
+    <link rel="stylesheet" href="assets/styles.css?v=52">
     <script src="assets/theme.js?v=51" defer></script>
     <script src="assets/yard.js?v=51" defer></script>
     <script src="assets/portfolio.js?v=51" defer></script>
@@ -23,6 +23,7 @@
     <script src="assets/unravel.js?v=51" defer></script>
     <script src="assets/anime.js?v=51" defer></script>
     <script src="assets/activity.js?v=51" defer></script>
+    <script src="assets/message.js?v=1" defer></script>
     <script src="assets/motion.js?v=51" defer></script>
   </head>
   <body>
@@ -221,6 +222,56 @@
         <div class="wrap">
           <h2 id="contact-title">I’m available for work</h2>
           <p>That could be DevOps, cloud, a website or a stage that needs a speaker. I’m in Lagos, Nigeria, and open to internships too.</p>
+          <div id="post" class="post" hidden>
+            <form id="message-form" class="letter">
+              <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true"><path fill-rule="evenodd" d="M54 22H146L190 66V134L146 178H54L10 134V66ZM106 50H134L162 78V122L134 150H92L106 130H46L38 122V110H96L110 90H38V78L46 70H92Z"/></svg>
+              <h3>Write me a letter</h3>
+              <label for="message-text">Your message</label>
+              <textarea id="message-text" name="message" rows="5" maxlength="2000" required></textarea>
+              <div class="letter-pair">
+                <div>
+                  <label for="message-name">Your name (optional)</label>
+                  <input type="text" id="message-name" name="name" maxlength="80" autocomplete="name">
+                </div>
+                <div>
+                  <label for="message-email">Your email, for a reply (optional)</label>
+                  <input type="email" id="message-email" name="email" maxlength="200" autocomplete="email">
+                </div>
+              </div>
+              <div class="hidden-label" aria-hidden="true">
+                <label for="message-website">Leave this empty</label>
+                <input type="text" id="message-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+              <button type="submit" class="button">Send it</button>
+            </form>
+            <p id="message-note" class="letter-note" role="status"></p>
+            <div class="road" aria-hidden="true">
+              <svg id="rider" class="rider" viewBox="0 0 320 224">
+                <g class="puffs"><circle cx="30" cy="196" r="7"/><circle cx="14" cy="186" r="10"/><circle cx="-8" cy="194" r="6"/></g>
+                <g class="wheel"><circle cx="78" cy="192" r="24"/><path d="M78 170V214M56 192H100"/></g>
+                <g class="wheel"><circle cx="256" cy="192" r="24"/><path d="M256 170V214M234 192H278"/></g>
+                <g class="bounce">
+                  <path class="fork" d="M256 192L234 96L220 88"/>
+                  <path class="body" d="M44 172Q44 132 84 130H150Q164 130 166 146L170 166H206L222 104H242L250 150Q250 178 226 182H112Q108 158 78 158Q56 158 44 172Z"/>
+                  <path class="seat" d="M88 122H156Q162 122 162 130H84Q82 122 88 122Z"/>
+                  <circle class="lamp" cx="246" cy="112" r="8"/>
+                  <path class="leg" d="M130 114L182 122L188 160"/>
+                  <path class="shoe" d="M178 160H198Q210 161 210 170H178Z"/>
+                  <g id="rider-box"><rect class="box" x="14" y="52" width="82" height="76" rx="7"/><svg x="31" y="66" width="48" height="48" viewBox="0 0 200 200"><path class="mark" fill-rule="evenodd" d="M54 22H146L190 66V134L146 178H54L10 134V66ZM106 50H134L162 78V122L134 150H92L106 130H46L38 122V110H96L110 90H38V78L46 70H92Z"/></svg><rect class="lid" x="10" y="44" width="90" height="13" rx="5"/></g>
+                  <path class="torso" d="M128 112L146 68"/>
+                  <g class="head"><path class="neck" d="M150 56L154 42"/><circle class="skin" cx="160" cy="34" r="16"/><path class="helmet" d="M137 36A23 23 0 0 1 183 30L184 35H164L160 46H142Q137 42 137 36Z"/><path class="visor" d="M164 27H184"/></g>
+                  <g class="arm"><path class="sleeve" d="M148 70L178 96L206 92"/><circle class="skin" cx="214" cy="90" r="8"/></g>
+                </g>
+              </svg>
+            </div>
+            <svg id="envelope" class="envelope" viewBox="0 0 240 160" aria-hidden="true" hidden>
+              <path class="flap-open" d="M4 6L120 -84L236 6Z"/>
+              <rect x="2" y="2" width="236" height="156" rx="6"/>
+              <path d="M4 156L98 74M236 156L142 74"/>
+              <path class="flap" d="M4 4L112 92Q120 98 128 92L236 4Z"/>
+              <svg class="seal" x="92" y="58" width="56" height="56" viewBox="0 0 200 200"><path class="seal-back" d="M54 22H146L190 66V134L146 178H54L10 134V66Z"/><path fill-rule="evenodd" d="M54 22H146L190 66V134L146 178H54L10 134V66ZM106 50H134L162 78V122L134 150H92L106 130H46L38 122V110H96L110 90H38V78L46 70H92Z"/></svg>
+            </svg>
+          </div>
           <a class="email" href="mailto:odewaleemma001@gmail.com">odewaleemma001<wbr>@gmail.com</a>
           <ul class="links">
             <li><a href="assets/emmanuel-odewale-cv.pdf" download>Download my CV</a></li>
