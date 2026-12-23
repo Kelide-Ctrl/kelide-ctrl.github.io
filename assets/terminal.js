@@ -32,8 +32,8 @@
     },
     education: {
       about: "where I studied",
-      words: ["study", "studied", "school", "degree", "university", "college", "diploma", "sqi", "scholarship", "graduate"],
-      say: ["DevOps diploma at SQI College of ICT, since August 2026, on a partial scholarship.", "B.Sc. Microbiology, Precious Cornerstone University, Second Class Upper."],
+      words: ["study", "studied", "school", "degree", "university", "college", "diploma", "sqi", "scholarship", "graduate", "bsc", "msc", "masters", "unilag"],
+      say: ["M.Sc. Microbiology at the University of Lagos, since December 2026.", "DevOps diploma at SQI College of ICT, since August 2026, on a partial scholarship.", "B.Sc. Microbiology, Precious Cornerstone University, Second Class Upper."],
     },
     running: {
       about: "how I got into it",
@@ -150,7 +150,7 @@
 
   /* An exact command wins. Otherwise pick the topic that shares the most words. */
   function topicFor(text) {
-    const words = text.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+    const words = text.toLowerCase().replace(/\b([mb])\.\s?sc\b/g, "$1sc").match(/[\p{L}\p{N}]+/gu) || [];
     if (TOPICS[words[0]] && words.length === 1) return words[0];
     let best = null;
     let most = 0;
