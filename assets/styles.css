@@ -49,6 +49,7 @@
 [data-theme="dark"] .antibiogram { --band: #061c1b; --main: #63b8ad; }
 [data-theme="dark"] .tytech { --band: #0b1626; --main: #82aef7; }
 [data-theme="dark"] .crypto { --band: #20130b; --main: #f58a4d; }
+[data-theme="dark"] .devdeploy { --band: #191124; --main: #b7a1ef; }
 [data-theme="dark"] .activity-row { --dot-0: #1e2126; --dot-1: #1d3f78; --dot-2: #2a62bd; --dot-3: #4a8bee; --dot-4: #a5c8ff; }
 [data-theme="dark"] .running { --dot-0: #24201d; --dot-1: #f0702a; }
 [data-theme="dark"] .terminal-log .bad { color: #f59aa2; }
@@ -196,6 +197,7 @@ main > section.projects { padding-bottom: 0; }
 .antibiogram { --band: #e9f4f1; --main: #0f766e; }
 .tytech { --band: #e9f0fb; --main: #1d5fd1; }
 .crypto { --band: #fcefe5; --main: #c2410c; }
+.devdeploy { --band: #f0ebfb; --main: #6843b9; }
 .project .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: 2.5rem clamp(2.5rem, 7vw, 7rem); }
 .project h3 { margin-bottom: 1.25rem; font-size: clamp(2.2rem, 4vw, 3.75rem); line-height: 1.05; letter-spacing: -0.015em; text-wrap: balance; }
 .project-text p { max-width: 42ch; }
