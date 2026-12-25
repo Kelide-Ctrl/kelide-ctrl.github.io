@@ -1,6 +1,6 @@
 (() => {
     const start = Date.parse("2026-12-25T00:00:00Z");
-    const end = Date.parse("2027-01-02T00:00:00Z");
+    const end = Date.parse("2027-01-06T00:00:00Z");
     const header = document.querySelector(".site-header");
     if (!header || Date.now() < start || Date.now() >= end) return;
     const style = document.createElement("style");
@@ -25,7 +25,15 @@
     const positionNote = () => { note.style.marginTop = (header.offsetHeight + 12) + "px"; };
     positionNote();
     window.addEventListener("resize", positionNote);
-    
+  note.querySelector(".holiday-note__star").innerHTML = '<svg viewBox="0 0 40 40" width="34" height="34"><path fill="#f9d86d" d="M20 1l1.3 3 3.2.3-2.5 2 .8 3-2.8-1.6-2.8 1.6.8-3-2.5-2 3.2-.3z"/><path fill="#235842" d="M20 8 12 19h3L9 27h4L7 34h26l-6-7h4l-6-8h3z"/><path fill="#8b5636" d="M18 34h4v4h-4z"/><circle cx="17" cy="22" r="1.3" fill="#f9d86d"/><circle cx="23" cy="28" r="1.3" fill="#f9d86d"/></svg>';
+  style.textContent += '.holiday-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999}.holiday-snow span{position:absolute;top:-2rem;color:#fff;opacity:.8;text-shadow:0 1px 3px #39414a;animation:holiday-fall var(--duration) linear infinite;animation-delay:var(--delay);will-change:transform}@keyframes holiday-fall{from{transform:translate3d(0,-4vh,0) rotate(0deg)}to{transform:translate3d(var(--drift),110vh,0) rotate(180deg)}}@media (prefers-reduced-motion:reduce){.holiday-snow{display:none}}';
+  const snow = document.createElement("div");
+  snow.className = "holiday-snow";
+  snow.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 24; i++) { const flake = document.createElement("span"); flake.textContent = i % 3 === 0 ? "✻" : "❄"; flake.style.left = ((i * 37) % 100) + "%"; flake.style.fontSize = (12 + (i % 4) * 3) + "px"; flake.style.setProperty("--duration", (9 + (i % 5) * 2) + "s"); flake.style.setProperty("--delay", -(i % 12) + "s"); flake.style.setProperty("--drift", (i % 2 === 0 ? 35 : -35) + "px"); snow.appendChild(flake); }
+  document.body.appendChild(snow);
+  window.setTimeout(() => snow.remove(), end - Date.now());
+  
     note.querySelector("button").addEventListener("click", () => note.remove());
     window.setTimeout(() => note.remove(), end - Date.now());
 })();
