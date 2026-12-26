@@ -24,6 +24,7 @@
   const GRAVITY = 46;
   const VERSIONS = 3;
   const FLOATS = 13;
+  const UPDATE_INTERVAL = 10000; // Rest between completed rollouts, rather than running the GPU continuously.
 
   const root = document.documentElement;
   const hero = document.querySelector(".hero");
@@ -32,7 +33,7 @@
   const controls = document.querySelector("#controls");
   const note = document.querySelector("#yard-note");
   const running = document.querySelector("#running");
-  const deployButton = document.querySelector("#deploy");
+  const autoButton = document.querySelector("#auto-deploy");
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
@@ -199,6 +200,9 @@
   let bounds = { width: 1, depth: 1 };
   let tall = null;
   let version = 1;
+  let autoEnabled = !still.matches;
+  let autoTimer = 0;
+  let rolloutActive = false;
   let instances = new Float32Array(0);
 
   // Same yard on every visit.
@@ -528,11 +532,16 @@
   /* Draws only while something moves, so an idle page costs nothing. */
   function frame(time) {
     frameId = 0;
-    if (!visible || gl.isContextLost()) return;
+    if (!visible || document.hidden || gl.isContextLost()) return;
     const delta = Math.min((time - last) / 1000, 1 / 24) || 1 / 60;
     last = time;
     let busy = false;
     for (const box of containers) busy = step(box, delta) || busy;
+    if (rolloutActive && containers.every((box) => !box.next && box.version === version && isUp(box))) {
+      rolloutActive = false;
+      autoSay(autoEnabled ? `v${version} running. Next update shortly.` : `v${version} running. Updates paused.`);
+      scheduleAuto();
+    }
     const ease = 1 - Math.exp(-5 * delta);
     look.yaw += (look.targetYaw - look.yaw) * ease;
     look.pitch += (look.targetPitch - look.pitch) * ease;
@@ -545,7 +554,7 @@
     if (busy) frameId = requestAnimationFrame(frame);
   }
   function wake() {
-    if (frameId || !visible) return;
+    if (frameId || !visible || document.hidden) return;
     last = performance.now();
     frameId = requestAnimationFrame(frame);
   }
@@ -585,6 +594,7 @@
   let touched = false;
   function say(text) {
     touched = true;
+    note.setAttribute("aria-live", "polite");
     note.textContent = text;
   }
 
@@ -594,6 +604,7 @@
     if (box.crashes >= 3) say(`That one has crashed ${box.crashes} times, so it waits longer before it restarts. Docker does the same.`);
     else if (box.crashes === 2) say("The same one crashed again. Its next restart takes twice as long.");
     else say("Container down. Its restart policy is already bringing up a replacement.");
+    scheduleAuto();
   }
 
   canvas.addEventListener("pointermove", (event) => {
@@ -629,13 +640,42 @@
       crash(box, 0, 1, 0.8 + Math.random() * 0.5);
       if (!still.matches) box.wait = 0.2 + ((box.homeX / bounds.width) + 0.5) * 1.8 + Math.random() * 0.5;
     }
+    scheduleAuto();
   });
 
-  deployButton.addEventListener("click", () => {
+  /* Automatic rolling updates. Pause when offscreen or in another tab; only
+   * start a new version once all replicas from the last rollout are healthy. */
+  function autoSay(text) {
+    note.setAttribute("aria-live", "off");
+    note.textContent = text;
+  }
+
+  function stopAutoTimer() {
+    clearTimeout(autoTimer);
+    autoTimer = 0;
+  }
+
+  function scheduleAuto() {
+    stopAutoTimer();
+    if (!autoEnabled || still.matches || !visible || document.hidden || rolloutActive || gl.isContextLost()) return;
+    autoTimer = setTimeout(() => {
+      autoTimer = 0;
+      if (!autoEnabled || still.matches || !visible || document.hidden || gl.isContextLost()) return;
+      if (rolloutActive || containers.some((box) => box.state !== "up" || box.next)) {
+        scheduleAuto();
+        return;
+      }
+      rollVersion();
+    }, UPDATE_INTERVAL);
+  }
+
+  function rollVersion() {
+    if (rolloutActive || !autoEnabled || still.matches || !visible || document.hidden) return;
+    stopAutoTimer();
+    rolloutActive = true;
+    touched = true;
     version = (version % VERSIONS) + 1;
-    const following = (version % VERSIONS) + 1;
-    say(`Rolling update to v${version}. A few containers are replaced at a time.`);
-    deployButton.textContent = `deploy v${following}`;
+    autoSay(`Rolling update to v${version}. Replacing a few containers at a time.`);
     root.dataset.version = version;
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--ground-target").trim();
     coloursUntil = performance.now() + 5600;
@@ -644,14 +684,40 @@
       if (!isUp(box)) continue;
       box.state = "leaving";
       box.vy = 0;
-      box.wait = still.matches ? 0 : ((box.homeX / bounds.width) + 0.5) * 5 + Math.random() * 0.3;
+      box.wait = ((box.homeX / bounds.width) + 0.5) * 5 + Math.random() * 0.3;
     }
     wake();
+  }
+
+  function updateAutoButton() {
+    autoButton.hidden = still.matches;
+    autoButton.textContent = autoEnabled ? "pause updates" : "resume updates";
+  }
+
+  autoButton.addEventListener("click", () => {
+    if (still.matches) return;
+    autoEnabled = !autoEnabled;
+    updateAutoButton();
+    say(autoEnabled ? "Automatic rolling updates resumed." : "Automatic updates paused. Any current rollout will finish.");
+    scheduleAuto();
+  });
+
+  still.addEventListener("change", () => {
+    if (still.matches) autoEnabled = false;
+    updateAutoButton();
+    scheduleAuto();
+    wake();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    scheduleAuto();
+    if (!document.hidden) wake();
   });
 
   /* ---------- Start ---------- */
 
   canvas.addEventListener("webglcontextlost", () => {
+    stopAutoTimer();
     hero.classList.remove("alive");
     controls.hidden = true;
   });
@@ -667,6 +733,8 @@
   readColours();
   hero.classList.add("alive");
   controls.hidden = false;
+  updateAutoButton();
+  autoSay(autoEnabled ? "Automatic rolling updates on." : "Tap a container to see it restart.");
   resize();
   if (!still.matches) {
     for (const box of containers) {
@@ -687,7 +755,9 @@
   document.fonts.ready.then(resize);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    scheduleAuto();
     wake();
   }).observe(canvas);
+  scheduleAuto();
   wake();
 })();
