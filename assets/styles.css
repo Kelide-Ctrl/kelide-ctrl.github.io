@@ -220,7 +220,7 @@ main > section.projects { padding-bottom: 0; }
   .project .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
   .project { position: sticky; top: 0; display: grid; align-items: center; min-height: 100vh; margin-bottom: 55vh; padding-block: 3.5rem; }
   /* The space after the last project keeps it still while the next section slides over it. */
-  .crypto { margin-bottom: 0; }
+  .project:last-child { margin-bottom: 0; }
   .projects + .sheet { margin-top: -100vh; }
 }
 
@@ -410,3 +410,10 @@ h2, h3, .email { font-variant-numeric: lining-nums; }
   .hero-inner { padding-top:max(6rem,env(safe-area-inset-top)); }
 }
 @media(max-width:24rem){.site-header nav{justify-content:center;column-gap:.7rem}}
+.holiday-note + main .hero-inner { padding-top:1.5rem; }
+.holiday-note + main .hero { min-height:calc(100svh - 9rem); }
+@media(max-width:30rem) {
+  .hero .actions { gap:.5rem; }
+  .hero .button { padding-inline:.7rem; font-size:.94rem; }
+  .controls-line { gap:0 .65rem; }
+}
