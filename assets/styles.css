@@ -394,17 +394,8 @@ h2, h3, .email { font-variant-numeric: lining-nums; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-.career { padding-block: clamp(3rem,7vw,7rem); }
-.career h2 { margin-bottom: 2rem; }
-.career-row { display:grid; grid-template-columns: 2fr 3fr; gap: 1.2rem 4vw; padding-block: 2rem; border-top: 1px solid color-mix(in srgb,var(--ink) 30%,transparent); }
-.career-row h3 { font-size:clamp(1.6rem,3vw,2.6rem); }
-.career-row p { max-width:60ch; line-height:1.5; }
-.career-row small { font: .9rem var(--code); }
-.career-row div > * + * { display:block; margin-top:.8rem; }
-.career-row a { text-underline-offset: .25em; font-weight:600; }
 #antibiogram h3 {font-size:clamp(1.85rem,3.5vw,3.25rem)}
 @media(max-width:48rem){
-  .career-row { grid-template-columns:1fr; }
   .controls-line button { min-height:44px; }
   .site-header nav { gap:0 .45rem; font-size:clamp(.8rem,3.4vw,1rem); }
   .hero-inner { padding-top:max(6rem,env(safe-area-inset-top)); }
@@ -416,4 +407,59 @@ h2, h3, .email { font-variant-numeric: lining-nums; }
   .hero .actions { gap:.5rem; }
   .hero .button { padding-inline:.7rem; font-size:.94rem; }
   .controls-line { gap:0 .65rem; }
+}
+
+
+/* A compact editorial timeline, with the lab and infrastructure in parallel. */
+.hero-status { display: flex; align-items: center; gap: .55rem; margin: -.45rem 0 1.15rem; font: 500 .83rem/1.5 var(--code); color: color-mix(in srgb, var(--ink) 72%, var(--ground)); }
+.status-dot { flex: none; width: .55rem; height: .55rem; background: #0d8c79; border-radius: 50%; box-shadow: 0 0 0 3px color-mix(in srgb,#0d8c79 18%,transparent); }
+main > section.career { background: var(--deep); padding-block: clamp(3.5rem,8vw,7rem); }
+.career-heading { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); align-items: end; gap: 1.4rem 4rem; margin-block-end: clamp(1.8rem,4vw,3rem); }
+.career-kicker, .track-label { font: 400 .78rem/1.5 var(--code); text-transform: uppercase; letter-spacing: .09em; }
+.career-kicker { color: color-mix(in srgb,var(--ink) 66%,var(--ground)); margin-bottom: .5rem; }
+.career h2 { font-size: clamp(2.3rem,4.6vw,4rem); }
+.career-intro { max-width: 35ch; color: color-mix(in srgb,var(--ink) 82%,var(--ground)); line-height: 1.5; }
+.career-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.career-track { display:flex; flex-direction:column; position:relative; overflow:hidden; min-width:0; padding:clamp(1.4rem,3vw,2.4rem); border:1px solid color-mix(in srgb,var(--track-color) 24%,var(--ground)); background:color-mix(in srgb,var(--track-color) 6%,var(--paper)); border-radius: 12px; }
+.career-lab { --track-color:#0f766e; }
+.career-ops { --track-color:#6843b9; }
+[data-theme="dark"] .career-lab { --track-color:#72cbbf; }
+[data-theme="dark"] .career-ops { --track-color:#c2b0ee; }
+.track-head { display:flex; align-items:center; gap:1rem; margin-bottom:1.8rem; }
+.track-icon { width:3.4rem; height:3.4rem; flex:none; color:var(--track-color); }
+.track-label { color:var(--track-color); }
+.track-head h3 { font:400 clamp(1.5rem,2.8vw,2.2rem)/1.18 var(--display); margin-top:.2rem; text-wrap: pretty; }
+.career-steps { list-style:none; position:relative; margin:0 0 1.35rem .5rem; padding-left:1.35rem; border-left:1px solid color-mix(in srgb,var(--track-color) 55%,transparent); flex:1; }
+.career-steps li { position:relative; margin:0; padding-bottom:1.5rem; }
+.career-steps li:last-child { padding-bottom:.2rem; }
+.career-steps li:before { content:""; display:block; position:absolute; left:calc(-1.35rem - .26rem); top:.45rem; width:.5rem; height:.5rem; border-radius:50%; background:var(--track-color); box-shadow:0 0 0 4px color-mix(in srgb,var(--track-color) 14%,var(--paper)); }
+.career-steps h4 { font:650 1.16rem/1.25 var(--body); margin:.5rem 0 .15rem; letter-spacing:-.01em; }
+.step-date { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem .65rem; font:.76rem/1.5 var(--code); color:var(--track-color); }
+.step-badge { background:color-mix(in srgb,var(--track-color) 12%,var(--paper)); padding:.1rem .45rem; border-radius:3px; font:.69rem/1.45 var(--code); }
+.step-role { font-weight:600; font-size:1rem; }
+.career-steps li > p:last-child { margin-top:.45rem; font-size:1rem; line-height:1.45; color:color-mix(in srgb,var(--ink) 84%,var(--ground)); }
+.track-link { display:flex; align-items:center; justify-content:space-between; gap:.6rem; border-top:1px solid color-mix(in srgb,var(--track-color) 24%,transparent); padding-top:1rem; color:var(--track-color); font-size:1rem; font-weight:650; text-decoration:none; }
+.track-link:hover { text-decoration:underline; }
+.track-link span { transition:transform 180ms; }
+.track-link:hover span { transform:translate(2px,-2px); }
+.career-extras { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) auto; align-items:start; gap:1rem; margin-top:1rem; }
+.career-extras details, .career-cv { border:1px solid color-mix(in srgb,var(--ink) 18%,transparent); border-radius:8px; background:var(--paper); min-width:0; }
+.career-extras summary, .career-cv { display:flex; gap:.75rem; align-items:center; justify-content:space-between; min-height:3rem; padding:.85rem 1rem; font-size:.98rem; font-weight:650; cursor:pointer; }
+.career-extras summary { list-style:none; }
+.career-extras summary::-webkit-details-marker { display:none; }
+.career-more::after { content:"+"; font:400 1.15rem var(--code); }
+details[open] .career-more::after { content:"−"; }
+.career-detail { font-size:.94rem; line-height:1.5; padding:0 1rem 1rem; }
+.career-detail p + p { margin-top:.65rem; }
+.career-cv { text-decoration:none; }
+.career-cv:hover { text-decoration:underline; }
+@media(max-width:48rem) {
+  .career-heading, .career-grid, .career-extras { grid-template-columns:minmax(0,1fr); gap:.8rem; }
+  .career-heading { gap:.85rem; }
+  .career-track { padding:1.25rem; }
+  .track-head { margin-bottom:1.4rem; }
+  .track-icon { width:3rem; height:3rem; }
+  .career-intro { font-size:1.05rem; }
+  .career-steps li { padding-bottom:1.2rem; }
+  .career-extras summary, .career-cv { min-height:48px; }
 }

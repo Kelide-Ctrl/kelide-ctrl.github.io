@@ -19,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Caveat:wght@600&family=Fragment+Mono&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
-    <link rel="stylesheet" href="assets/styles.css?v=54">
+    <link rel="stylesheet" href="assets/styles.css?v=56">
     <script src="assets/theme.js?v=51" defer></script>
     <script src="assets/yard.js?v=54" defer></script>
     <script src="assets/portfolio.js?v=51" defer></script>
@@ -56,7 +56,8 @@
 
           <div class="hero-foot">
             <div class="hero-copy">
-              <p class="lede">I’m a DevOps intern at SkillMe and an MSc Microbiology student in Lagos. I build containerised apps for the web and the lab.</p>
+              <p class="lede">I used to grow bacteria in agar. Now I run containers in Docker, and I’m available for work.</p>
+              <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>MSc Microbiology · DevOps intern</p>
               <div class="actions">
                 <a class="button" href="assets/emmanuel-odewale-cv.pdf?v=55" download>Download my CV</a>
                 <a class="button button-quiet" href="#projects">See my projects</a>
@@ -74,33 +75,6 @@
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section id="experience" class="wrap career" aria-labelledby="career-title">
-        <h2 id="career-title">Experience &amp; education</h2>
-        <div class="career-row">
-          <h3>DevOps intern<br>SkillMe</h3>
-          <div><small>Remote · December 2026 – present</small>
-          <p>I packaged a Flask API in Docker, resolved a port conflict and checked the responses from all three endpoints. I’ve since started PostgreSQL with Docker Compose and verified its health check. Connecting the API to the database is my next step.</p>
-          <a href="#devdeploy">Explore DevDeploy ↓</a></div>
-        </div>
-        <div class="career-row">
-          <h3>Microbiology</h3>
-          <div><p><b>MSc in progress</b> · University of Lagos</p>
-          <p><b>BSc, Second Class Upper</b> · Precious Cornerstone University, 2023</p>
-          <p>My research background led me to build a prototype that helps people explore patterns in antibiotic susceptibility data.</p>
-          <a href="#antibiogram">View the dashboard project ↓</a></div>
-        </div>
-        <div class="career-row">
-          <h3>Professional training</h3>
-          <div><p><b>Jobberman Soft-Skills Training</b></p><p>Certificate of Achievement · Jobberman Nigeria · January 2023</p></div>
-        </div>
-        <div class="career-row">
-          <h3>Technical skills</h3>
-          <div><p><b>Systems and automation</b> · Linux, Bash, Git, Docker, Docker Compose and GitHub Actions</p>
-          <p><b>Applications and data</b> · Python, Flask, FastAPI and PostgreSQL</p>
-          <p><b>Learning</b> · AWS, Terraform, Kubernetes and infrastructure automation</p></div>
         </div>
       </section>
 
@@ -236,6 +210,94 @@
                 <div class="year" id="runs-year" aria-hidden="true"></div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="career sheet" aria-labelledby="career-title">
+        <div class="wrap">
+          <div class="career-heading">
+            <div>
+              <p class="career-kicker">Experience &amp; education</p>
+              <h2 id="career-title">The path so far.</h2>
+            </div>
+            <p class="career-intro">Two things I’m building in parallel: a career in infrastructure and a deeper understanding of microbes.</p>
+          </div>
+
+          <div class="career-grid">
+            <article class="career-track career-lab" aria-labelledby="lab-title">
+              <div class="track-head">
+                <svg class="track-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="2"/>
+                  <circle cx="32" cy="32" r="23" stroke="currentColor" stroke-width="1" opacity=".4"/>
+                  <circle cx="20" cy="22" r="4" fill="currentColor" opacity=".7"/>
+                  <circle cx="41" cy="19" r="2.5" fill="currentColor"/>
+                  <circle cx="39" cy="39" r="6" fill="currentColor" opacity=".5"/>
+                  <circle cx="23" cy="44" r="3" fill="currentColor"/>
+                  <path d="M27 30c4-4 7 4 11 0M13 33c5 0 4 5 7 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <div><span class="track-label">01 / Education</span><h3 id="lab-title">The laboratory</h3></div>
+              </div>
+              <ol class="career-steps">
+                <li>
+                  <p class="step-date">2026 – present <span class="step-badge">In progress</span></p>
+                  <h4>University of Lagos</h4>
+                  <p class="step-role">MSc Microbiology</p>
+                  <p>Exploring antimicrobial resistance, molecular diagnostics and microbial genomics.</p>
+                </li>
+                <li>
+                  <p class="step-date">2019 – 2023</p>
+                  <h4>Precious Cornerstone University</h4>
+                  <p class="step-role">BSc Microbiology · Second Class Upper</p>
+                  <p>Undergraduate research on antimicrobial activity of <i>Ficus exasperata</i>.</p>
+                </li>
+              </ol>
+              <a class="track-link" href="#antibiogram">See my AMR dashboard <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="career-track career-ops" aria-labelledby="ops-title">
+              <div class="track-head">
+                <svg class="track-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="5" y="10" width="54" height="44" rx="7" stroke="currentColor" stroke-width="2"/>
+                  <path d="M5 21h54M13 16h1m5 0h1m5 0h1M17 31l7 6-7 6m13 0h15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M45 15h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+                </svg>
+                <div><span class="track-label">02 / Experience</span><h3 id="ops-title">The terminal</h3></div>
+              </div>
+              <ol class="career-steps">
+                <li>
+                  <p class="step-date">Dec 2026 – present <span class="step-badge">Current</span></p>
+                  <h4>SkillMe</h4>
+                  <p class="step-role">DevOps / Cloud intern · Remote</p>
+                  <p>Building DevDeploy in weekly milestones, from a containerised API to a persistent database and automated delivery.</p>
+                </li>
+                <li>
+                  <p class="step-date">Currently building</p>
+                  <h4>DevDeploy</h4>
+                  <p class="step-role">Docker · Git · PostgreSQL</p>
+                  <p>Week 1 approved. Working on database integration with Docker Compose.</p>
+                </li>
+              </ol>
+              <a class="track-link" href="#devdeploy">See my internship project <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+
+          <div class="career-extras">
+            <details>
+              <summary><span>Skills &amp; tools</span><span class="career-more" aria-hidden="true"></span></summary>
+              <div class="career-detail">
+                <p><b>Systems:</b> Linux, Bash, Git, Docker, Docker Compose, GitHub Actions.</p>
+                <p><b>Data &amp; applications:</b> Python, Flask, FastAPI, PostgreSQL.</p>
+                <p><b>Learning:</b> AWS, Terraform, Kubernetes and infrastructure automation.</p>
+              </div>
+            </details>
+            <details>
+              <summary><span>Training &amp; certificates</span><span class="career-more" aria-hidden="true"></span></summary>
+              <div class="career-detail">
+                <p><b>Jobberman Soft-Skills Training</b><br>Certificate of Achievement · Jobberman Nigeria · January 2023</p>
+              </div>
+            </details>
+            <a class="career-cv" href="assets/emmanuel-odewale-cv.pdf?v=55" download>Full CV <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </section>
