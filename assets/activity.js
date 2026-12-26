@@ -62,7 +62,10 @@
     // A scheduled job refreshes this file every day. The raw address is newer than the published copy.
     const live = location.hostname === "kelide-ctrl.github.io" ? ["https://raw.githubusercontent.com/Kelide-Ctrl/kelide-ctrl.github.io/main/assets/github.json"] : [];
     const data = await read(...live, "assets/github.json");
-    if (!data) return;
+    if (!data) {
+      document.querySelector("#github-live").before("Activity unavailable. View my repositories on GitHub.");
+      return;
+    }
     const first = at(data.first);
     let streak = 0;
     let longest = 0;
@@ -81,7 +84,7 @@
     drawYear(document.querySelector("#github-year"), first, data.days, [1, 2, 4, 7], (count) => `${count} ${count === 1 ? "contribution" : "contributions"}`);
 
     const list = document.querySelector("#pushes");
-    for (const { repo, url, message, date } of data.latest) {
+    for (const { repo, url, message, date } of [...data.latest].sort((a, b) => b.date.localeCompare(a.date))) {
       const item = document.createElement("li");
       const time = Object.assign(document.createElement("time"), { dateTime: date, textContent: short(at(date)) });
       const link = Object.assign(document.createElement("a"), { href: url, textContent: repo, target: "_blank", rel: "noopener noreferrer" });
@@ -93,7 +96,11 @@
 
   async function showRuns() {
     const data = await read("assets/runs.json");
-    if (!data) return;
+    if (!data) {
+      document.querySelector("#runs-live").before("Running log unavailable. View my runs on Strava.");
+      return;
+    }
+    document.querySelector("#run-days").nextSibling.textContent = " through " + short(at(data.last)) + " (" + data.last.slice(0, 4) + ")";
     const first = at(data.first);
     const ran = new Set(data.days);
     document.querySelector("#run-days").textContent = ran.size;

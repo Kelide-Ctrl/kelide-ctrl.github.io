@@ -2,6 +2,7 @@
     const start = Date.parse("2026-12-25T00:00:00Z");
     const end = Date.parse("2027-01-06T00:00:00Z");
     const header = document.querySelector(".site-header");
+    try { if (sessionStorage.getItem("holiday-2026") === "dismissed") return; } catch {}
     if (!header || Date.now() < start || Date.now() >= end) return;
     const style = document.createElement("style");
     style.textContent =
@@ -34,6 +35,6 @@
   document.body.appendChild(snow);
   window.setTimeout(() => snow.remove(), end - Date.now());
   
-    note.querySelector("button").addEventListener("click", () => note.remove());
+    note.querySelector("button").addEventListener("click", () => { note.remove(); snow.remove(); try { sessionStorage.setItem("holiday-2026", "dismissed"); } catch {} });
     window.setTimeout(() => note.remove(), end - Date.now());
 })();
