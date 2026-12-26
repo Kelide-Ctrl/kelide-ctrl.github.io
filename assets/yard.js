@@ -24,7 +24,7 @@
   const GRAVITY = 46;
   const VERSIONS = 3;
   const FLOATS = 13;
-  const UPDATE_INTERVAL = 10000; // Rest between completed rollouts, rather than running the GPU continuously.
+  const UPDATE_INTERVAL = 5000; // Rest between completed rollouts, rather than running the GPU continuously.
 
   const root = document.documentElement;
   const hero = document.querySelector(".hero");
@@ -33,7 +33,6 @@
   const controls = document.querySelector("#controls");
   const note = document.querySelector("#yard-note");
   const running = document.querySelector("#running");
-  const autoButton = document.querySelector("#auto-deploy");
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
@@ -200,7 +199,6 @@
   let bounds = { width: 1, depth: 1 };
   let tall = null;
   let version = 1;
-  let autoEnabled = !still.matches;
   let autoTimer = 0;
   let rolloutActive = false;
   let instances = new Float32Array(0);
@@ -539,7 +537,7 @@
     for (const box of containers) busy = step(box, delta) || busy;
     if (rolloutActive && containers.every((box) => !box.next && box.version === version && isUp(box))) {
       rolloutActive = false;
-      autoSay(autoEnabled ? `v${version} running. Next update shortly.` : `v${version} running. Updates paused.`);
+      autoSay(still.matches ? `v${version} running.` : `v${version} running. Next update shortly.`);
       scheduleAuto();
     }
     const ease = 1 - Math.exp(-5 * delta);
@@ -657,10 +655,10 @@
 
   function scheduleAuto() {
     stopAutoTimer();
-    if (!autoEnabled || still.matches || !visible || document.hidden || rolloutActive || gl.isContextLost()) return;
+    if (still.matches || !visible || document.hidden || rolloutActive || gl.isContextLost()) return;
     autoTimer = setTimeout(() => {
       autoTimer = 0;
-      if (!autoEnabled || still.matches || !visible || document.hidden || gl.isContextLost()) return;
+      if (still.matches || !visible || document.hidden || gl.isContextLost()) return;
       if (rolloutActive || containers.some((box) => box.state !== "up" || box.next)) {
         scheduleAuto();
         return;
@@ -670,7 +668,7 @@
   }
 
   function rollVersion() {
-    if (rolloutActive || !autoEnabled || still.matches || !visible || document.hidden) return;
+    if (rolloutActive || still.matches || !visible || document.hidden) return;
     stopAutoTimer();
     rolloutActive = true;
     touched = true;
@@ -689,22 +687,7 @@
     wake();
   }
 
-  function updateAutoButton() {
-    autoButton.hidden = still.matches;
-    autoButton.textContent = autoEnabled ? "pause updates" : "resume updates";
-  }
-
-  autoButton.addEventListener("click", () => {
-    if (still.matches) return;
-    autoEnabled = !autoEnabled;
-    updateAutoButton();
-    say(autoEnabled ? "Automatic rolling updates resumed." : "Automatic updates paused. Any current rollout will finish.");
-    scheduleAuto();
-  });
-
   still.addEventListener("change", () => {
-    if (still.matches) autoEnabled = false;
-    updateAutoButton();
     scheduleAuto();
     wake();
   });
@@ -733,8 +716,7 @@
   readColours();
   hero.classList.add("alive");
   controls.hidden = false;
-  updateAutoButton();
-  autoSay(autoEnabled ? "Automatic rolling updates on." : "Tap a container to see it restart.");
+  autoSay(still.matches ? "Tap a container to see it restart." : "Automatic rolling updates on.");
   resize();
   if (!still.matches) {
     for (const box of containers) {
