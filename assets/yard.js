@@ -617,13 +617,13 @@
 
   document.querySelector("#crash-one").addEventListener("click", () => {
     const up = containers.filter(isUp);
-    if (!up.length) return;
+    if (!up.length) return say("No containers are ready yet. Wait for a restart.");
     const box = up[Math.floor(Math.random() * up.length)];
     crashOne(box, box.homeX - 0.3, box.homeZ - 0.3);
   });
 
   document.querySelector("#crash-all").addEventListener("click", () => {
-    say("Every container crashed at once. Give them a moment.");
+    say("Simulated outage. Watch the containers restart automatically.");
     for (const box of containers) {
       if (box.next) continue;
       crash(box, 0, 1, 0.8 + Math.random() * 0.5);
@@ -634,7 +634,7 @@
   deployButton.addEventListener("click", () => {
     version = (version % VERSIONS) + 1;
     const following = (version % VERSIONS) + 1;
-    say(`Version ${version} is rolling out from left to right, a few at a time.`);
+    say(`Rolling update to v${version}. A few containers are replaced at a time.`);
     deployButton.textContent = `deploy v${following}`;
     root.dataset.version = version;
     document.querySelector('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue("--ground-target").trim();

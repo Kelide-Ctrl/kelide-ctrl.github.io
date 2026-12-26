@@ -9,18 +9,35 @@
     whoami: {
       about: "my name",
       words: ["who", "name", "kelide", "emmanuel", "odewale", "yourself"],
-      say: ["Emmanuel Odewale (Kelide)"],
+      say: ["Emmanuel Odewale (Kelide) · DevOps intern at SkillMe · MSc Microbiology student at the University of Lagos"],
     },
     why: {
-      about: "why I left the lab for tech",
+      about: "how the lab led me to DevOps",
       words: ["why", "tech", "devops", "lab", "microbiology", "biology", "bacteria", "switch", "leave", "left", "change", "money"],
-      say: ["I was testing bacteria for drug resistance, and we kept repeating work because the lab had no shared database.", "I thought technology could fix that. I also wanted a harder challenge and more money."],
+      say: ["I was testing bacteria for drug resistance, and we kept repeating work because the lab had no shared database.", "That experience led me to explore how to build, test and deploy software that laboratories can use."],
+    },
+    experience: {
+      about: "my SkillMe internship",
+      words: ["intern", "internship", "skillme", "role", "career"],
+      say: ["I joined SkillMe in December 2026 as a remote DevOps intern. I’m building DevDeploy in weekly stages, starting with Git, Docker and PostgreSQL.", [link("Experience and education", "#experience")]],
+    },
+    devdeploy: {
+      about: "my containerised Flask API",
+      words: ["flask", "notes", "endpoints", "api", "postgres", "database"],
+      say: ["I tested /, /notes and /health locally. All returned HTTP 200. PostgreSQL now passes its Compose health check. Connecting the API is next.", [link("DevDeploy on GitHub", "https://github.com/Kelide-Ctrl/devdeploy")]],
+    },
+    dashboard: {
+      about: "my microbiology project",
+      words: ["antibiogram", "amr", "healthtech", "surveillance"],
+      say: ["My FastAPI prototype uses 400 synthetic records to explore susceptibility trends. GitHub Actions checks the code and runs tests before building the Docker image.", [link("See the sample report", "assets/antibiogram-report.pdf")]],
     },
     projects: {
       about: "what I’ve built",
       words: ["project", "projects", "built", "build", "work", "portfolio", "antibiogram", "dashboard", "crypto", "toolkit", "tytech", "website"],
       say: [
-        [link("Antibiogram", "https://github.com/Kelide-Ctrl/antibiogram-surveillance-dashboard"), ": which antibiotics still work."],
+        [link("DevDeploy", "https://github.com/Kelide-Ctrl/devdeploy"), " — containerised Flask API."],
+        [link("Gambling Wrapped", "https://betwrapped.vercel.app"), " — browser-based spending summary."],
+        [link("Antibiogram", "https://github.com/Kelide-Ctrl/antibiogram-surveillance-dashboard"), " — synthetic data dashboard."],
         [link("Tytech Visuals", "https://tytech-visuals-web.vercel.app"), ": a website concept for a film studio."],
         [link("Bash Crypto Toolkit", "https://github.com/Kelide-Ctrl/bash-crypto-Toolkit"), ": encrypt and sign files."],
       ],
@@ -28,17 +45,22 @@
     skills: {
       about: "what I work with",
       words: ["skill", "stack", "tools", "know", "docker", "python", "kubernetes", "terraform", "aws", "azure", "cloud", "git", "bash", "learning"],
-      say: ["Linux, Bash, Git, Docker, GitHub Actions, Python, FastAPI and PostgreSQL.", "Learning now: Terraform, Kubernetes, AWS and Azure."],
+      say: ["Linux, Bash, Git, Docker, GitHub Actions, Python, Flask, FastAPI, Docker Compose and PostgreSQL.", "Learning now: Terraform, Kubernetes, AWS and Azure."],
+    },
+    training: {
+      about: "certificates and professional training",
+      words: ["certificate", "certificates", "certifications", "certification", "jobberman", "soft"],
+      say: ["I completed and passed the introductory Jobberman Soft-Skills Training in January 2023 and received a Certificate of Achievement from Jobberman Nigeria."],
     },
     education: {
       about: "where I studied",
-      words: ["study", "studied", "school", "degree", "university", "college", "diploma", "sqi", "scholarship", "graduate", "bsc", "msc", "masters", "unilag"],
-      say: ["M.Sc. Microbiology at the University of Lagos, since December 2026.", "DevOps diploma at SQI College of ICT, since August 2026, on a partial scholarship.", "B.Sc. Microbiology, Precious Cornerstone University, Second Class Upper."],
+      words: ["study", "studied", "school", "degree", "university", "college", "graduate", "bsc", "msc", "masters", "unilag"],
+      say: ["M.Sc. Microbiology at the University of Lagos, since December 2026.", "B.Sc. Microbiology, Precious Cornerstone University, Second Class Upper."],
     },
     running: {
       about: "how I got into it",
       words: ["run", "marathon", "fitness", "sport", "exercise", "hobby", "hobbies", "fun", "free"],
-      say: ["I started running because I was overweight and bored.", "I’ve run 435 km this year. I’ve finished a half marathon, and I haven’t run a full one yet."],
+      say: ["I started running because I was overweight and bored.", "My running log covers 435 km through 21 December 2026. I’ve finished a half marathon, and I haven’t run a full one yet."],
     },
     music: {
       about: "what I run to",
@@ -58,7 +80,7 @@
     linux: {
       about: "my worst mistake so far",
       words: ["mistake", "broke", "break", "fail", "failure", "wrong", "boot", "worst", "delete", "deleted", "vmware"],
-      say: ["While learning Linux, I deleted some boot files by accident and ruined my whole virtual machine.", "I had to reinstall all of it. You can try it too: rm -rf /boot"],
+      say: ["While learning Linux, I deleted some boot files by accident and ruined my whole virtual machine.", "I reinstalled the VM. Now I check paths before deleting files."],
     },
     driving: {
       about: "my other skill",
@@ -74,15 +96,15 @@
       about: "how to reach me",
       words: ["email", "mail", "hire", "hiring", "job", "reach", "linkedin", "github", "twitter", "phone", "message", "available"],
       say: [
-        "I’m available for work.",
+        "I’m open to junior DevOps roles, cloud internships and healthtech collaborations.",
         [link("odewaleemma001@gmail.com", "mailto:odewaleemma001@gmail.com")],
-        [link("GitHub", "https://github.com/Kelide-Ctrl"), "  ", link("LinkedIn", "https://linkedin.com/in/emmanuel-e-odewale"), "  ", link("X", "https://x.com/_kelide")],
+        [link("GitHub", "https://github.com/Kelide-Ctrl"), "  ", link("LinkedIn", "https://www.linkedin.com/in/emmanuel-e-odewale/"), "  ", link("X", "https://x.com/_kelide")],
       ],
     },
     cv: {
       about: "download it",
       words: ["resume", "résumé", "curriculum", "experience", "pdf"],
-      say: [[link("Download my CV", "assets/emmanuel-odewale-cv.pdf", { download: "" })]],
+      say: [[link("Download my CV", "assets/emmanuel-odewale-cv.pdf?v=55", { download: "" })]],
     },
   };
   const COMMANDS = ["help", "clear", ...Object.keys(TOPICS)];
@@ -136,7 +158,7 @@
   }
 
   async function reinstall() {
-    print("Deleting boot files...");
+    print("Simulation only. Replaying my Linux boot failure…");
     await pause(700);
     print("Kernel panic. Nothing left to start from.", "bad");
     await pause(900);
@@ -151,7 +173,7 @@
   /* An exact command wins. Otherwise pick the topic that shares the most words. */
   function topicFor(text) {
     const words = text.toLowerCase().replace(/\b([mb])\.\s?sc\b/g, "$1sc").match(/[\p{L}\p{N}]+/gu) || [];
-    if (TOPICS[words[0]] && words.length === 1) return words[0];
+    if (Object.hasOwn(TOPICS, words[0]) && words.length === 1) return words[0];
     let best = null;
     let most = 0;
     for (const [name, topic] of Object.entries(TOPICS)) {

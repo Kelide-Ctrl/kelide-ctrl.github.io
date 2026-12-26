@@ -3,29 +3,33 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Emmanuel Odewale, DevOps engineer in training</title>
-    <meta name="description" content="Emmanuel Odewale is an M.Sc. Microbiology student in Lagos training in DevOps. Crash his containers, see his projects and ask him something.">
+    <title>Emmanuel Odewale | DevOps &amp; Cloud Engineering</title>
+    <meta name="description" content="DevOps intern at SkillMe and MSc Microbiology student in Lagos. Explore my Docker projects, automated builds and antimicrobial resistance dashboard.">
     <meta name="theme-color" content="#ffffff">
-    <meta property="og:title" content="Emmanuel Odewale, DevOps engineer in training">
-    <meta property="og:description" content="Crash his containers, see his projects and ask him something.">
+    <meta property="og:title" content="Emmanuel Odewale | DevOps &amp; Cloud Engineering">
+    <meta property="og:description" content="DevOps intern at SkillMe and MSc Microbiology student in Lagos. Explore my Docker projects, automated builds and antimicrobial resistance dashboard.">
     <meta property="og:type" content="website">
+    <link rel="canonical" href="https://emmanuel-odewale.vercel.app/">
+    <meta property="og:url" content="https://emmanuel-odewale.vercel.app/">
+    <meta property="og:image" content="https://emmanuel-odewale.vercel.app/assets/apple-touch-icon.png">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
     <script>try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Caveat:wght@600&family=Fragment+Mono&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
-    <link rel="stylesheet" href="assets/styles.css?v=53">
+    <link rel="stylesheet" href="assets/styles.css?v=54">
     <script src="assets/theme.js?v=51" defer></script>
-    <script src="assets/yard.js?v=51" defer></script>
+    <script src="assets/yard.js?v=54" defer></script>
     <script src="assets/portfolio.js?v=51" defer></script>
-    <script src="assets/terminal.js?v=52" defer></script>
+    <script src="assets/terminal.js?v=55" defer></script>
     <script src="assets/unravel.js?v=51" defer></script>
     <script src="assets/anime.js?v=51" defer></script>
-    <script src="assets/activity.js?v=51" defer></script>
-    <script src="assets/message.js?v=1" defer></script>
+    <script src="assets/activity.js?v=54" defer></script>
+    <script src="assets/message.js?v=54" defer></script>
     <script src="assets/motion.js?v=51" defer></script>
-    <script src="assets/holiday.js" defer></script>
+    <script src="assets/holiday.js?v=54" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -33,6 +37,7 @@
     <header class="site-header wrap">
       <nav aria-label="Main">
         <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
         <a href="#activity">Activity</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
@@ -51,9 +56,9 @@
 
           <div class="hero-foot">
             <div class="hero-copy">
-              <p class="lede">I used to grow bacteria in agar. Now I run containers in Docker, and I’m available for work.</p>
+              <p class="lede">I’m a DevOps intern at SkillMe and an MSc Microbiology student in Lagos. I build containerised apps for the web and the lab.</p>
               <div class="actions">
-                <a class="button" href="assets/emmanuel-odewale-cv.pdf" download>Download my CV</a>
+                <a class="button" href="assets/emmanuel-odewale-cv.pdf?v=55" download>Download my CV</a>
                 <a class="button button-quiet" href="#projects">See my projects</a>
               </div>
             </div>
@@ -61,6 +66,7 @@
             <div class="controls" id="controls" hidden>
               <p id="yard-note" role="status"></p>
               <div class="controls-line">
+                <span title="Local container simulation">Demo</span>
                 <span id="running"></span>
                 <button type="button" id="crash-one">crash one</button>
                 <button type="button" id="crash-all">crash all</button>
@@ -71,17 +77,44 @@
         </div>
       </section>
 
+      <section id="experience" class="wrap career" aria-labelledby="career-title">
+        <h2 id="career-title">Experience &amp; education</h2>
+        <div class="career-row">
+          <h3>DevOps intern<br>SkillMe</h3>
+          <div><small>Remote · December 2026 – present</small>
+          <p>I packaged a Flask API in Docker, resolved a port conflict and checked the responses from all three endpoints. I’ve since started PostgreSQL with Docker Compose and verified its health check. Connecting the API to the database is my next step.</p>
+          <a href="#devdeploy">Explore DevDeploy ↓</a></div>
+        </div>
+        <div class="career-row">
+          <h3>Microbiology</h3>
+          <div><p><b>MSc in progress</b> · University of Lagos</p>
+          <p><b>BSc, Second Class Upper</b> · Precious Cornerstone University, 2023</p>
+          <p>My research background led me to build a prototype that helps people explore patterns in antibiotic susceptibility data.</p>
+          <a href="#antibiogram">View the dashboard project ↓</a></div>
+        </div>
+        <div class="career-row">
+          <h3>Professional training</h3>
+          <div><p><b>Jobberman Soft-Skills Training</b></p><p>Certificate of Achievement · Jobberman Nigeria · January 2023</p></div>
+        </div>
+        <div class="career-row">
+          <h3>Technical skills</h3>
+          <div><p><b>Systems and automation</b> · Linux, Bash, Git, Docker, Docker Compose and GitHub Actions</p>
+          <p><b>Applications and data</b> · Python, Flask, FastAPI and PostgreSQL</p>
+          <p><b>Learning</b> · AWS, Terraform, Kubernetes and infrastructure automation</p></div>
+        </div>
+      </section>
+
       <section id="projects" class="projects" aria-labelledby="projects-title">
         <div class="wrap">
           <h2 id="projects-title">Projects</h2>
         </div>
 
-        <article class="project devdeploy sheet">
+        <article id="devdeploy" class="project devdeploy sheet">
           <div class="wrap">
             <div class="project-text">
               <h3>DevDeploy</h3>
-              <p>A containerised notes API I built during my SkillMe DevOps internship. Week one: a Docker image, Git version control and a health endpoint.</p>
-              <p class="figure"><strong data-from="0">3</strong> <span>working endpoints: home, notes and health</span></p>
+              <p>I built a Flask notes API and packaged it in a Docker image so I could run it outside my Python environment. The home, notes and health endpoints each returned HTTP 200 in local tests.</p>
+              <p class="figure"><strong data-from="0">3</strong> <span>endpoints tested locally</span></p>
               <p class="tools">Python, Flask, Docker, Git</p>
               <a class="button" href="https://github.com/Kelide-Ctrl/devdeploy" target="_blank" rel="noopener noreferrer">See it on GitHub</a>
               <a class="button" href="assets/devdeploy-notes.png" target="_blank" rel="noopener">Notes API</a>
@@ -92,7 +125,42 @@
             </a>
           </div>
         </article>
-        <article class="project wrapped sheet">
+
+        <article id="antibiogram" class="project antibiogram sheet">
+          <div class="wrap">
+            <div class="project-text">
+              <h3>Antibiogram Surveillance Dashboard</h3>
+              <p>I built a reporting prototype with 400 synthetic records. It shows quarterly susceptibility trends and exports CSV and PDF reports. GitHub Actions runs Ruff and pytest before building the Docker image.</p>
+              <p class="tools">Python, FastAPI, PostgreSQL, Docker Compose, GitHub Actions</p>
+              <a class="button" href="https://github.com/Kelide-Ctrl/antibiogram-surveillance-dashboard" target="_blank" rel="noopener noreferrer">See it on GitHub</a>
+              <a class="button" href="assets/antibiogram-report.pdf" target="_blank" rel="noopener">Open a report</a>
+            </div>
+            <a class="shot" data-unroll href="assets/antibiogram-report.pdf" target="_blank" rel="noopener">
+              <img class="on-white" src="assets/antibiogram-report.webp?v=51" width="1488" height="930" loading="lazy" alt="Antibiogram report made by the dashboard from synthetic data. Opens the full report as a PDF.">
+              <img class="on-dark" src="assets/antibiogram-report-dark.webp?v=51" width="1488" height="930" loading="lazy" alt="Antibiogram report made by the dashboard from synthetic data. Opens the full report as a PDF.">
+            </a>
+          </div>
+        </article>
+
+        <article id="crypto" class="project crypto sheet">
+          <div class="wrap">
+            <div class="project-text">
+              <h3>Bash Crypto Toolkit</h3>
+              <p>I automated file encryption, signing and verification with Bash and OpenSSL. Change a letter in the demo to see how the fingerprint changes.</p>
+              <p class="figure" id="hash-figure" aria-hidden="true"><strong data-from="0">256</strong> <span>squares in every fingerprint</span></p>
+              <p class="tools">Bash, OpenSSL</p>
+              <a class="button" href="https://github.com/Kelide-Ctrl/bash-crypto-Toolkit" target="_blank" rel="noopener noreferrer">See it on GitHub</a>
+            </div>
+            <div id="hash" hidden>
+              <label for="hash-text">Change one letter and watch the fingerprint change.</label>
+              <input type="text" id="hash-text" value="Emmanuel Odewale" maxlength="120" autocomplete="off" spellcheck="false">
+              <div class="bits" id="bits" aria-hidden="true"></div>
+              <p id="hash-note" class="hidden-label" role="status"></p>
+            </div>
+          </div>
+        </article>
+
+        <article id="wrapped" class="project wrapped sheet">
           <div class="wrap">
             <div class="project-text">
               <h3>Gambling Wrapped</h3>
@@ -107,27 +175,11 @@
           </div>
         </article>
 
-        <article class="project antibiogram sheet">
-          <div class="wrap">
-            <div class="project-text">
-              <h3>Antibiogram</h3>
-              <p>A dashboard that shows which antibiotics still work on which bacteria. It’s a prototype that runs on made-up data.</p>
-              <p class="tools">Python, FastAPI, PostgreSQL, Docker</p>
-              <a class="button" href="https://github.com/Kelide-Ctrl/antibiogram-surveillance-dashboard" target="_blank" rel="noopener noreferrer">See it on GitHub</a>
-              <a class="button" href="assets/antibiogram-report.pdf" target="_blank" rel="noopener">Open a report</a>
-            </div>
-            <a class="shot" data-unroll href="assets/antibiogram-report.pdf" target="_blank" rel="noopener">
-              <img class="on-white" src="assets/antibiogram-report.webp?v=51" width="1488" height="930" loading="lazy" alt="Antibiogram report made by the dashboard from synthetic data. Opens the full report as a PDF.">
-              <img class="on-dark" src="assets/antibiogram-report-dark.webp?v=51" width="1488" height="930" loading="lazy" alt="Antibiogram report made by the dashboard from synthetic data. Opens the full report as a PDF.">
-            </a>
-          </div>
-        </article>
-
-        <article class="project tytech sheet">
+        <article id="tytech" class="project tytech sheet">
           <div class="wrap">
             <div class="project-text">
               <h3>Tytech Visuals</h3>
-              <p>A website concept for a Lagos studio that films weddings and documentaries.</p>
+              <p>I built a film portfolio for a Lagos studio concept, giving each wedding and documentary its own project page.</p>
               <p class="figure"><strong data-from="0">17</strong> <span>pages, with one for each of 12 projects</span></p>
               <p class="tools">Next.js 14</p>
               <a class="button" href="https://github.com/Kelide-Ctrl/TYTECH-Visuals-web" target="_blank" rel="noopener noreferrer">See it on GitHub</a>
@@ -136,24 +188,6 @@
             <a class="shot" data-unroll href="https://tytech-visuals-web.vercel.app" target="_blank" rel="noopener noreferrer">
               <img src="assets/tytech-visuals.webp" width="1600" height="1000" loading="lazy" alt="Home page of the Tytech Visuals website">
             </a>
-          </div>
-        </article>
-
-        <article class="project crypto sheet">
-          <div class="wrap">
-            <div class="project-text">
-              <h3>Bash Crypto Toolkit</h3>
-              <p>A menu in the Linux terminal for encrypting files, making keys, checking fingerprints and signing files.</p>
-              <p class="figure" id="hash-figure" aria-hidden="true"><strong data-from="0">256</strong> <span>squares in every fingerprint</span></p>
-              <p class="tools">Bash, OpenSSL</p>
-              <a class="button" href="https://github.com/Kelide-Ctrl/bash-crypto-Toolkit" target="_blank" rel="noopener noreferrer">See it on GitHub</a>
-            </div>
-            <div id="hash" hidden>
-              <label for="hash-text">Change one letter and watch the fingerprint change.</label>
-              <input type="text" id="hash-text" value="Emmanuel Odewale" maxlength="120" autocomplete="off" spellcheck="false">
-              <div class="bits" id="bits" aria-hidden="true"></div>
-              <p id="hash-note" class="hidden-label" role="status"></p>
-            </div>
           </div>
         </article>
       </section>
@@ -178,7 +212,7 @@
                 <div class="year" id="github-year" aria-hidden="true"></div>
                 <p class="key" aria-hidden="true">Less <i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i> More</p>
               </div>
-              <h4>Latest commit in each project</h4>
+              <h4>Recent repository updates</h4>
               <ul class="pushes" id="pushes"></ul>
             </div>
           </div>
@@ -210,13 +244,13 @@
         <div class="wrap">
           <div class="lead">
             <h2 id="about-title">Ask Kelide</h2>
-            <p class="lead-copy">That’s me. Type a question or a command, and the terminal will answer.</p>
+            <p class="lead-copy">Ask about my internship, skills or projects. Type help for all commands, or choose a question below.</p>
           </div>
           <div class="terminal-space">
           <div class="terminal">
             <div id="terminal-log" class="terminal-log" role="log" aria-label="Terminal" tabindex="0">
               <p class="asked">whoami</p>
-              <p>Emmanuel Odewale (Kelide)</p>
+              <p>Emmanuel Odewale · DevOps intern at SkillMe · Lagos</p>
             </div>
             <form id="terminal-form" class="terminal-form" hidden>
               <label for="terminal-input">guest@kelide:~$<span class="hidden-label"> your question</span></label>
@@ -226,10 +260,10 @@
           </div>
           <div id="terminal-asks" class="actions asks" role="group" aria-label="Questions to try" hidden>
             <button type="button" class="button button-quiet">Why tech?</button>
-            <button type="button" class="button button-quiet">What was your worst mistake?</button>
-            <button type="button" class="button button-quiet">Are you good with people?</button>
-            <button type="button" class="button button-quiet">What would surprise me?</button>
-            <button type="button" class="button button-quiet">How did you start running?</button>
+            <button type="button" class="button button-quiet">What’s DevDeploy?</button>
+            <button type="button" class="button button-quiet">What are your skills?</button>
+            <button type="button" class="button button-quiet">Where do you study?</button>
+            <button type="button" class="button button-quiet">What is the dashboard?</button>
             <button type="button" class="button button-quiet">help</button>
           </div>
         </div>
@@ -238,13 +272,13 @@
       <section id="contact" class="contact light sheet" aria-labelledby="contact-title">
         <div class="wrap">
           <h2 id="contact-title">I’m available for work</h2>
-          <p>That could be DevOps, cloud, a website or a stage that needs a speaker. I’m in Lagos, Nigeria, and open to internships too.</p>
+          <p>I’m based in Lagos, Nigeria, and open to junior DevOps roles, cloud internships and healthtech collaborations. Include your email if you’d like a reply.</p>
           <div id="post" class="post" hidden>
             <form id="message-form" class="letter">
               <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true"><path fill-rule="evenodd" d="M54 22H146L190 66V134L146 178H54L10 134V66ZM106 50H134L162 78V122L134 150H92L106 130H46L38 122V110H96L110 90H38V78L46 70H92Z"/></svg>
-              <h3>Write me a letter</h3>
+              <h3>Send me a message</h3>
               <label for="message-text">Your message</label>
-              <textarea id="message-text" name="message" rows="5" maxlength="2000" required></textarea>
+              <textarea placeholder="Tell me about the role or project and how I can help." id="message-text" name="message" rows="5" maxlength="2000" required></textarea>
               <div class="letter-pair">
                 <div>
                   <label for="message-name">Your name (optional)</label>
@@ -259,7 +293,7 @@
                 <label for="message-website">Leave this empty</label>
                 <input type="text" id="message-website" name="website" tabindex="-1" autocomplete="off">
               </div>
-              <button type="submit" class="button">Send it</button>
+              <button type="submit" class="button">Send message</button>
             </form>
             <p id="message-note" class="letter-note" role="status"></p>
             <div class="road" aria-hidden="true">
@@ -291,9 +325,9 @@
           </div>
           <a class="email" href="mailto:odewaleemma001@gmail.com">odewaleemma001<wbr>@gmail.com</a>
           <ul class="links">
-            <li><a href="assets/emmanuel-odewale-cv.pdf" download>Download my CV</a></li>
+            <li><a href="assets/emmanuel-odewale-cv.pdf?v=55" download>Download my CV</a></li>
             <li><a href="https://github.com/Kelide-Ctrl" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href="https://linkedin.com/in/emmanuel-e-odewale" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://www.linkedin.com/in/emmanuel-e-odewale/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             <li><a href="https://x.com/_kelide" target="_blank" rel="noopener noreferrer">X</a></li>
           </ul>
         </div>

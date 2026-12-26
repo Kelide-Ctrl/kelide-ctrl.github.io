@@ -135,11 +135,12 @@
     event.preventDefault();
     if (busy) return;
     if (!form.elements.message.value.trim()) {
-      say("Write something first.", true);
+      say("Enter a message before sending.", true);
       form.elements.message.focus();
       return;
     }
     busy = true;
+    form.setAttribute("aria-busy", "true");
     const body = JSON.stringify(Object.fromEntries(new FormData(form)));
     form.inert = true;
     post.classList.remove("writing");
@@ -153,7 +154,7 @@
       say(problems[error] ?? failed, true);
     } else {
       form.reset();
-      say("Sent. Thank you for writing.");
+      say("Message sent. Thank you for getting in touch.");
       await handOver();
       await ride("off");
       ride("in");
@@ -166,6 +167,7 @@
     moves = riding;
     rider.classList.remove("waiting");
     form.inert = false;
+    form.removeAttribute("aria-busy");
     busy = false;
     (error === "email" ? form.elements.email : button).focus({ preventScroll: true });
   });
