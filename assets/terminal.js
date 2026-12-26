@@ -47,6 +47,11 @@
       words: ["skill", "stack", "tools", "know", "docker", "python", "kubernetes", "terraform", "aws", "azure", "cloud", "git", "bash", "learning"],
       say: ["Linux, Bash, Git, Docker, GitHub Actions, Python, Flask, FastAPI, Docker Compose and PostgreSQL.", "Learning now: Terraform, Kubernetes, AWS and Azure."],
     },
+    training: {
+      about: "certificates and professional training",
+      words: ["certificate", "certificates", "certifications", "certification", "jobberman", "soft"],
+      say: ["I completed and passed the introductory Jobberman Soft-Skills Training in January 2023 and received a Certificate of Achievement from Jobberman Nigeria."],
+    },
     education: {
       about: "where I studied",
       words: ["study", "studied", "school", "degree", "university", "college", "graduate", "bsc", "msc", "masters", "unilag"],
@@ -99,7 +104,7 @@
     cv: {
       about: "download it",
       words: ["resume", "résumé", "curriculum", "experience", "pdf"],
-      say: [[link("Download my CV", "assets/emmanuel-odewale-cv.pdf?v=54", { download: "" })]],
+      say: [[link("Download my CV", "assets/emmanuel-odewale-cv.pdf?v=55", { download: "" })]],
     },
   };
   const COMMANDS = ["help", "clear", ...Object.keys(TOPICS)];
