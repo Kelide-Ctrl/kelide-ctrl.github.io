@@ -44,7 +44,7 @@ def latest():
     """The newest commit in each project, newest project first."""
     repos = json.loads(get(f"https://api.github.com/users/{USER}/repos?sort=pushed&per_page=20"))
     found = []
-    for repo in [r for r in repos if not r["fork"] and r["name"] != USER][:4]:
+    for repo in [r for r in repos if not r["fork"] and not r["private"] and not r["archived"] and r["name"].lower() != USER.lower()][:8]:
         commits = json.loads(get(f"https://api.github.com/repos/{repo['full_name']}/commits?per_page=10"))
         mine = [c for c in commits if not (c["author"] or {}).get("login", "").endswith("[bot]")]
         if mine:
@@ -52,7 +52,7 @@ def latest():
                 "repo": repo["name"],
                 "url": repo["html_url"],
                 "message": mine[0]["commit"]["message"].splitlines()[0],
-                "date": mine[0]["commit"]["author"]["date"][:10],
+                "date": mine[0]["commit"]["committer"]["date"][:10],
             })
     return sorted(found, key=lambda item: item["date"], reverse=True)
 
