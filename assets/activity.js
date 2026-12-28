@@ -58,10 +58,58 @@
     watcher.observe(dots);
   }
 
+
+  // Read public repositories directly, then recent non-bot commits. The
+  // scheduled contribution snapshot remains the fallback if GitHub is unavailable.
+  const PUBLIC_API = "https://api.github.com";
+  const account = "Kelide-Ctrl";
+  const CACHE_KEY = "portfolio-public-github-v2";
+  const CACHE_TTL = 10 * 60 * 1000;
+
+  async function recentPublicUpdates() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+      if (saved && Date.now() - saved.time < CACHE_TTL && Array.isArray(saved.items)) return saved.items;
+    } catch { /* storage can be unavailable */ }
+    const repos = await read(`${PUBLIC_API}/users/${account}/repos?sort=pushed&per_page=30`);
+    if (!Array.isArray(repos)) return null;
+    const candidates = repos.filter(r => !r.private && !r.fork && !r.archived && r.name.toLowerCase() !== account.toLowerCase()).slice(0, 8);
+    if (!candidates.length) return null;
+    const results = await Promise.all(candidates.map(async r => {
+      const commits = await read(`${PUBLIC_API}/repos/${account}/${encodeURIComponent(r.name)}/commits?per_page=10`);
+      if (!Array.isArray(commits)) return null;
+      const c = commits.find(c => c.commit && c.commit.message && !(c.author?.login || "").endsWith("[bot]"));
+      if (!c) return null;
+      const timestamp = c.commit.committer?.date || c.commit.author?.date;
+      if (!timestamp || !Number.isFinite(Date.parse(timestamp))) return null;
+      return { repo: r.name, url: `https://github.com/${account}/${encodeURIComponent(r.name)}`, message: c.commit.message.split("\n")[0], date: timestamp.slice(0, 10), timestamp };
+    }));
+    const items = results.filter(Boolean).sort((a, b) => b.timestamp.localeCompare(a.timestamp)).slice(0, 8);
+    if (!items.length || items.length !== candidates.length) return null;
+    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), items })); } catch { /* optional */ }
+    return items;
+  }
+
+  function renderUpdates(updates) {
+    const list = document.querySelector("#pushes");
+    list.replaceChildren();
+    for (const { repo, url, message, date } of updates) {
+      const item = document.createElement("li");
+      const time = Object.assign(document.createElement("time"), { dateTime: date, textContent: short(at(date)) });
+      const link = Object.assign(document.createElement("a"), { href: url, textContent: repo, target: "_blank", rel: "noopener noreferrer" });
+      item.append(time, link, Object.assign(document.createElement("span"), { textContent: message }));
+      list.append(item);
+    }
+  }
+
+  async function refreshRecentUpdates() {
+    const items = await recentPublicUpdates();
+    if (items) renderUpdates(items);
+  }
+
   async function showGitHub() {
-    // A scheduled job refreshes this file every day. The raw address is newer than the published copy.
-    const live = location.hostname === "kelide-ctrl.github.io" ? ["https://raw.githubusercontent.com/Kelide-Ctrl/kelide-ctrl.github.io/main/assets/github.json"] : [];
-    const data = await read(...live, "assets/github.json");
+    // The scheduled snapshot powers the contribution chart on either host.
+    const data = await read("https://raw.githubusercontent.com/Kelide-Ctrl/kelide-ctrl.github.io/main/assets/github.json", "assets/github.json");
     if (!data) {
       document.querySelector("#github-live").before("Activity unavailable. View my repositories on GitHub.");
       return;
@@ -83,15 +131,10 @@
     put("#github-streak-unit", longest === 1 ? "day" : "days");
     drawYear(document.querySelector("#github-year"), first, data.days, [1, 2, 4, 7], (count) => `${count} ${count === 1 ? "contribution" : "contributions"}`);
 
-    const list = document.querySelector("#pushes");
-    for (const { repo, url, message, date } of [...data.latest].sort((a, b) => b.date.localeCompare(a.date))) {
-      const item = document.createElement("li");
-      const time = Object.assign(document.createElement("time"), { dateTime: date, textContent: short(at(date)) });
-      const link = Object.assign(document.createElement("a"), { href: url, textContent: repo, target: "_blank", rel: "noopener noreferrer" });
-      item.append(time, link, Object.assign(document.createElement("span"), { textContent: message }));
-      list.append(item);
-    }
+    renderUpdates([...data.latest].sort((a, b) => b.date.localeCompare(a.date)));
     document.querySelector("#github-live").hidden = false;
+    refreshRecentUpdates();
+    setInterval(() => { if (!document.hidden) refreshRecentUpdates(); }, CACHE_TTL);
   }
 
   async function showRuns() {
