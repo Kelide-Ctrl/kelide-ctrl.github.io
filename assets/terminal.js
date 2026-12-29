@@ -9,7 +9,7 @@
     whoami: {
       about: "my name",
       words: ["who", "name", "kelide", "emmanuel", "odewale", "yourself"],
-      say: ["Emmanuel Odewale (Kelide) · DevOps intern at SkillMe · MSc Microbiology student at the University of Lagos"],
+      say: ["Emmanuel Odewale (Kelide) · DevOps intern at SkillMe · Bioinformatics intern at Workora · MSc Microbiology student at the University of Lagos"],
     },
     why: {
       about: "how the lab led me to DevOps",
@@ -17,14 +17,24 @@
       say: ["I was testing bacteria for drug resistance, and we kept repeating work because the lab had no shared database.", "That experience led me to explore how to build, test and deploy software that laboratories can use."],
     },
     experience: {
-      about: "my SkillMe internship",
+      about: "my SkillMe and Workora internships",
       words: ["intern", "internship", "skillme", "role", "career"],
-      say: ["I joined SkillMe in December 2026 as a remote DevOps intern. I’m building DevDeploy in weekly stages, starting with Git, Docker and PostgreSQL.", [link("Experience and education", "#experience")]],
+      say: ["I joined SkillMe in December 2026 as a remote DevOps intern, building DevDeploy in weekly stages. I also started Workora’s bioinformatics internship, documenting molecular data analysis in my GitHub portfolio.", [link("Experience and education", "#experience")]],
     },
     devdeploy: {
       about: "my containerised Flask API",
       words: ["flask", "notes", "endpoints", "api", "postgres", "database"],
-      say: ["I tested /, /notes and /health locally. All returned HTTP 200. PostgreSQL now passes its Compose health check. Connecting the API is next.", [link("DevDeploy on GitHub", "https://github.com/Kelide-Ctrl/devdeploy")]],
+      say: ["I tested /, /notes and /health locally. All returned HTTP 200. PostgreSQL backs the notes API, with persistence, health checks and recovery tests.", [link("DevDeploy on GitHub", "https://github.com/Kelide-Ctrl/devdeploy")]],
+    },
+    bioinformatics: {
+      about: "my Workora bioinformatics internship",
+      words: ["bioinformatics", "workora", "hbb", "globin", "genomics", "sequence", "biopython", "uniprot", "ncbi", "pdb"],
+      say: ["I’m documenting my bioinformatics work, starting with human beta-globin (HBB), from gene to protein structure.", [link("Explore my bioinformatics portfolio", "https://github.com/Kelide-Ctrl/Bioinformatics-portfolio")]],
+    },
+    progress: {
+      about: "my latest public project milestones",
+      words: ["progress", "latest", "milestone", "milestones", "week", "updates"],
+      say: ["Read the latest milestones in my GitHub project documentation."],
     },
     dashboard: {
       about: "my microbiology project",
@@ -36,6 +46,7 @@
       words: ["project", "projects", "built", "build", "work", "portfolio", "antibiogram", "dashboard", "crypto", "toolkit", "tytech", "website"],
       say: [
         [link("DevDeploy", "https://github.com/Kelide-Ctrl/devdeploy"), " — containerised Flask API."],
+        [link("Bioinformatics portfolio", "https://github.com/Kelide-Ctrl/Bioinformatics-portfolio"), " — biological databases and computational analysis."],
         [link("Gambling Wrapped", "https://betwrapped.vercel.app"), " — browser-based spending summary."],
         [link("Antibiogram", "https://github.com/Kelide-Ctrl/antibiogram-surveillance-dashboard"), " — synthetic data dashboard."],
         [link("Tytech Visuals", "https://tytech-visuals-web.vercel.app"), ": a website concept for a film studio."],
@@ -45,7 +56,7 @@
     skills: {
       about: "what I work with",
       words: ["skill", "stack", "tools", "know", "docker", "python", "kubernetes", "terraform", "aws", "azure", "cloud", "git", "bash", "learning"],
-      say: ["Linux, Bash, Git, Docker, GitHub Actions, Python, Flask, FastAPI, Docker Compose and PostgreSQL.", "Learning now: Terraform, Kubernetes, AWS and Azure."],
+      say: ["Linux, Bash, Git, Docker, GitHub Actions, Python, Flask, FastAPI, Docker Compose and PostgreSQL.", "Bioinformatics: NCBI Gene, UniProt and PDB; learning Biopython. Learning infrastructure: Terraform, Kubernetes, AWS and Azure."],
     },
     training: {
       about: "certificates and professional training",
@@ -107,6 +118,53 @@
       say: [[link("Download my CV", "assets/emmanuel-odewale-cv.pdf?v=55", { download: "" })]],
     },
   };
+
+  // Public README milestones are the single source of truth. Missing or malformed
+  // documentation leaves the last verified, static text in place.
+  const projectStatus = {
+    devdeploy: "Week 2 implemented: PostgreSQL and Docker Compose. Next: automated testing and GitHub Actions.",
+    bioinformatics: "My first project traces human beta-globin (HBB) from gene to protein structure using NCBI Gene, UniProt and PDB. Next up: sequence analysis with Biopython.",
+  };
+  const publicRoot = "https://raw.githubusercontent.com/Kelide-Ctrl/";
+  async function readReadme(repo) {
+    try {
+      const response = await fetch(publicRoot + repo + "/HEAD/README.md", {signal: AbortSignal.timeout(5000), cache: "no-cache"});
+      if (!response.ok) return "";
+      return (await response.text()).slice(0, 100000);
+    } catch { return ""; }
+  }
+  function devMilestones(markdown) {
+    // Match the checklist across lines within its section, without interpreting
+    // unrelated README text as a completed internship milestone.
+    const lines = markdown.split(/\r?\n/);
+    const start = lines.findIndex(line => /^##\s+Development Roadmap\s*$/i.test(line));
+    if (start < 0) return null;
+    const end = lines.findIndex((line, i) => i > start && /^##\s/.test(line));
+    const rows = lines.slice(start + 1, end < 0 ? lines.length : end).map(line => line.match(/^\s*-\s*\[([xX ])\]\s*(Week\s+\d+\s*[-–:]\s*.+?)\s*$/)).filter(Boolean);
+    const completed = rows.filter(row => /x/i.test(row[1]));
+    const next = rows.find(row => row[1] === " ");
+    if (!completed.length) return null;
+    return "Documented milestone: " + completed.at(-1)[2] + "." + (next ? " Next: " + next[2] + "." : "");
+  }
+  function bioMilestones(markdown) {
+    const completed = [...markdown.matchAll(/^##\s+(\d{2})\s*[·:–-]\s*(.+?)\s*$/gm)];
+    if (!completed.length) return null;
+    const latest = completed.sort((a,b) => Number(a[1])-Number(b[1])).at(-1);
+    return "Latest documented task " + latest[1] + ": " + latest[2] + ".";
+  }
+  async function refreshProjectProgress() {
+    const [dev, bio] = await Promise.all([readReadme("devdeploy"), readReadme("Bioinformatics-portfolio")]);
+    const d = devMilestones(dev), b = bioMilestones(bio);
+    if (d) projectStatus.devdeploy = d;
+    if (b) projectStatus.bioinformatics = b;
+    for (const [key,value] of Object.entries(projectStatus)) {
+      const el = document.querySelector("#" + key + "-progress");
+      if (el) el.textContent = value;
+    }
+  }
+  let progressReady = refreshProjectProgress();
+  setInterval(() => { if (!document.hidden) progressReady = refreshProjectProgress(); }, 10 * 60 * 1000);
+
   const COMMANDS = ["help", "clear", ...Object.keys(TOPICS)];
 
   const terminal = document.querySelector(".terminal");
@@ -203,6 +261,14 @@
 
     const topic = topicFor(plain);
     if (!topic) return print("I don’t have an answer for that. Type help to see what I do have, or email me and ask.");
+    if (["devdeploy", "bioinformatics", "progress"].includes(topic)) await progressReady;
+    if (topic === "progress") {
+      print("DevDeploy: " + projectStatus.devdeploy);
+      print("Bioinformatics: " + projectStatus.bioinformatics);
+      print([link("DevDeploy", "https://github.com/Kelide-Ctrl/devdeploy"), " · ", link("Bioinformatics portfolio", "https://github.com/Kelide-Ctrl/Bioinformatics-portfolio")]);
+      return;
+    }
+    if (topic === "devdeploy" || topic === "bioinformatics") print(projectStatus[topic]);
     for (const line of TOPICS[topic].say) {
       print(line);
       await pause(140);
