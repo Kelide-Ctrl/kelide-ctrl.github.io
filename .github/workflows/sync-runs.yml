@@ -1,0 +1,42 @@
+name: Sync running heatmap
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "Daily run totals, one YYYY-MM-DD,km row per line"
+        required: true
+        type: string
+      dry_run:
+        description: "Validate without publishing"
+        type: boolean
+        required: false
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: running-heatmap-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and merge grouped daily totals
+        run: python3 scripts/sync_runs.py
+        env:
+          RUN_ROWS: ${{ inputs.runs }}
+          DRY_RUN: ${{ inputs.dry_run }}
+      - name: Publish changed running log
+        run: |
+          git diff --quiet assets/runs.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/runs.json
+          git commit -m "Sync running heatmap"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
