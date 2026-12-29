@@ -473,3 +473,10 @@ details[open] .career-more::after { content:"−"; }
 .strava-widget-grid .strava-summary { height: 160px; }
 .strava-widget-grid .strava-recent { height: 454px; }
 .run-snapshot-label { color: var(--soft); font: .86rem/1.5 var(--code); }
+
+
+/* Portrait screens should follow the content, not stretch the hero to a full viewport. */
+@media (orientation: portrait) {
+  .hero, .holiday-note + main .hero { min-height: 0; }
+  .hero-inner { justify-content: flex-start; gap: clamp(2rem, 5vw, 3.5rem); padding-bottom: max(2.75rem, env(safe-area-inset-bottom)); }
+}
