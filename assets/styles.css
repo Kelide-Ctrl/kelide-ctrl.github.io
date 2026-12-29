@@ -463,3 +463,13 @@ details[open] .career-more::after { content:"−"; }
   .career-steps li { padding-bottom:1.2rem; }
   .career-extras summary, .career-cv { min-height:48px; }
 }
+
+
+/* Official Strava embeds: live public activity alongside the archived log. */
+.strava-live-widgets { margin: 0 0 2rem; }
+.strava-live-widgets h4, .run-snapshot-label { margin-bottom: .75rem; }
+.strava-widget-grid { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem; }
+.strava-widget-grid iframe { display: block; width: 300px; max-width: 100%; border: 0; border-radius: 6px; background: #fff; }
+.strava-widget-grid .strava-summary { height: 160px; }
+.strava-widget-grid .strava-recent { height: 454px; }
+.run-snapshot-label { color: var(--soft); font: .86rem/1.5 var(--code); }
