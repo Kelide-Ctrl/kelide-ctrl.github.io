@@ -138,13 +138,14 @@
   }
 
   async function showRuns() {
-    const data = await read("assets/runs.json");
+    const data = await read("https://raw.githubusercontent.com/Kelide-Ctrl/kelide-ctrl.github.io/main/assets/runs.json", "assets/runs.json");
     if (!data) {
       document.querySelector("#runs-live").before("Running log unavailable. View my runs on Strava.");
       return;
     }
     document.querySelector("#run-days").nextSibling.textContent = " through " + short(at(data.last)) + " (" + data.last.slice(0, 4) + ")";
-    const first = at(data.first);
+    // Keep the calendar bounded to one year; totals retain the full running log.
+    const first = Math.max(at(data.first), at(data.last) - 365 * DAY);
     const ran = new Set(data.days);
     document.querySelector("#run-days").textContent = ran.size;
     document.querySelector("#run-km").textContent = data.km;
