@@ -63,7 +63,7 @@
   // scheduled contribution snapshot remains the fallback if GitHub is unavailable.
   const PUBLIC_API = "https://api.github.com";
   const account = "Kelide-Ctrl";
-  const CACHE_KEY = "portfolio-public-github-v2";
+  const CACHE_KEY = "portfolio-public-github-v3";
   const CACHE_TTL = 10 * 60 * 1000;
 
   async function recentPublicUpdates() {

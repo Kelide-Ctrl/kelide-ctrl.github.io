@@ -39,7 +39,7 @@
     dashboard: {
       about: "my microbiology project",
       words: ["antibiogram", "amr", "healthtech", "surveillance"],
-      say: ["My FastAPI prototype uses 400 synthetic records to explore susceptibility trends. GitHub Actions checks the code and runs tests before building the Docker image.", [link("See the sample report", "assets/antibiogram-report.pdf")]],
+      say: ["I’m exploring antimicrobial susceptibility reporting through a synthetic-data research prototype. The project is in private development.", [link("See the project overview", "#antibiogram")]],
     },
     projects: {
       about: "what I’ve built",
@@ -48,7 +48,7 @@
         [link("DevDeploy", "https://github.com/Kelide-Ctrl/devdeploy"), " — containerised Flask API."],
         [link("Bioinformatics portfolio", "https://github.com/Kelide-Ctrl/Bioinformatics-portfolio"), " — biological databases and computational analysis."],
         [link("Gambling Wrapped", "https://betwrapped.vercel.app"), " — browser-based spending summary."],
-        [link("Antibiogram", "https://github.com/Kelide-Ctrl/antibiogram-surveillance-dashboard"), " — synthetic data dashboard."],
+        [link("AMR research prototype", "#antibiogram"), " — in private development."],
         [link("Tytech Visuals", "https://tytech-visuals-web.vercel.app"), ": a website concept for a film studio."],
         [link("Bash Crypto Toolkit", "https://github.com/Kelide-Ctrl/bash-crypto-Toolkit"), ": encrypt and sign files."],
       ],
